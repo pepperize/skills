@@ -49,7 +49,7 @@ Settled before charting, all from `decisions.md` (no tickets):
 
 ## Tickets
 
-Frontier (unblocked), in order: Core and conditional topics per project type · Entry file and page catalog home · Owned pages or marked blocks · One rule list or P-n beside AD-n · Style-kit depth · Harness capability matrix · Measuring exploration cost in skill evals · Agent access to production signals.
+Frontier (unblocked), in order: Core and conditional topics per project type · Entry file and page catalog home · Owned pages or marked blocks · One rule list or P-n beside AD-n · Style-kit depth · Harness capability matrix · Measuring exploration cost in skill evals · Measures for the objective · Agent access to production signals.
 
 The research tickets are AFK and can run in parallel with the HITL ones. Blocked tickets follow in wiring order.
 
@@ -125,6 +125,16 @@ Blocked by: none.
 Can the language skill packs' promptfoo setup (`openai:codex-sdk`, read-only sandbox) and a Claude provider report tool-call counts, files read, doc tokens per flow, pages read outside a flow profile (leak rate), rework (fix-loop count, review rounds, post-merge edits to the same files) and, for phase-split runs, cache read and write tokens and orchestrator context size per case, so an eval can compare the same task with and without the baseline docs on a fixture repo?
 
 Context: research-inner §3 (skill-repo evals shape); csharp-skills `evals/README.md`, `evals/promptfooconfig.yaml`; research-web §3.1 (Gloaguen steps metric, Lulla tokens/runtime); research-noise §4 "How to measure"; research-cost §10 (rework metrics); research-orchestration §1.1, §10 (input-equivalent tokens; ≥3 runs each, Bai et al. 2026); research-security §12: fixtures E1–E8 add the metric "insecure rate" next to steps and tokens.
+Blocked by: none.
+
+### Measures for the objective
+`wayfinder:research`
+
+## Question
+
+Next to cost (Measuring exploration cost in skill evals), how do evals and fine-tune read the other parts of the objective: integrity (structural-fit verdict precision on labelled diffs, drift items per fine-tune, DV-n past their end date), quality (checks green before review, fix-of-fix commits, reverts, escaped defects named in post-mortems) and collaboration (resume in another harness or by another person from files alone, questions re-asked, sections confirmed vs bulk-accepted, human minutes per change)? Which fixture repos, run counts and variance make a with/without comparison falsifiable, and which measures need months of `git log` instead of an eval?
+
+Context: README §Goal "How we know it works"; decisions.md §Purpose (objective and constraints); research-cost §1.3–1.5 (DORA rework rate, review load, "nothing measures the baseline"), §6; review-notes §4 (evals: no fixtures, run counts, correctness metric), §5 (verdict precision); claims-ledger C-35, C-58; briefs/validate-open Q8.
 Blocked by: none.
 
 ### Agent access to production signals
@@ -501,6 +511,28 @@ Which mechanical checks run before the report (paths, links, budgets, sampled im
 Context: README flow step 7; research-topics §7; research-testing-principles §6 "Reader test additions"; research-gaps §3 "Evaluating the result"; claims-ledger C-14 (fog list preset), C-33 (core); research-noise §4; research-quality-gates §12; research-flows §8; research-ops §16.
 Blocked by: File layout, frontmatter and stable IDs; AGENTS.md block and routing rows; Structural-fit review contract; Flow loading profiles; Command contract and quality gates; Operational contract per boundary; Flow skill ↔ baseline flow profiles.
 
+### Keeping baseline and flow skills aligned
+`wayfinder:grilling`
+
+## Question
+
+When a fine-tune or an ADR changes the baseline, which lines of the deployed `/deliver` and `/unticketed` change with it (cited pages, anchors, commands, DoD rows, rungs), who re-tailors them (the same fine-tune, a separate pruner step, or the flow's next run), and how does fine-tune detect a stale flow (cited page, anchor or command that no longer resolves; a rule the flow restates)? Is a baseline change done before its flows are re-tailored? Also covers adding or retiring pooled flows.
+
+Decided (decisions.md §Purpose): alignment is part of the goal; a baseline change that touches what a flow cites is not done until the flow is re-tailored.
+
+Context: README §Goal, §Research coverage per output; review-notes §4 (flow-skill upkeep, baseline self-edit guard); research-flows §4 generation rules, §6 risks; claims-ledger C-55, C-58; decisions.md re-run trigger (`Structural-delta:` trailers).
+Blocked by: Flow skill ↔ baseline flow profiles; Cross-harness skill packaging and switching; Baseline freeze and drift contract.
+
+### When unticketed work needs a ticket
+`wayfinder:grilling`
+
+## Question
+
+Which facts make `/unticketed` stop with "needs a ticket" (structural delta beyond a placement row, protected boundary, new dependency, rung above A1, size, spans sessions or tools), what does it leave behind for the ticket (goal, plan, hand-off), and what evidence supports the threshold: does a too-low threshold push ad-hoc work into ticket ceremony, and a too-high one let structural changes skip refine and review?
+
+Context: README §Research coverage per output; research-flows §1 (`unticketed` row), §5.2; research-orchestration §5; research-agile F-facts and A0–A3; claims-ledger C-60; Evals with and without the baseline ("unticketed stopping with needs a ticket").
+Blocked by: Flow pool and phase catalog; Autonomy ladder and auto-merge eligibility.
+
 ### Evals with and without the baseline
 `wayfinder:grilling`
 
@@ -509,7 +541,7 @@ Blocked by: File layout, frontmatter and stable IDs; AGENTS.md block and routing
 Which eval cases ship (behaviour cases; cost cases incl. a second change in a fresh session on the same feature, for lifetime cost; flow-skill cases where a phase loads only its profile, in both variants, deliver per tool, tool switch after plan and resume, forced restart, unticketed stopping with "needs a ticket", `skills-ref validate` on generated flows; phase-split cases comparing one session, orchestrator + subagents and session per phase; ops case shipping into an SLO-critical boundary with no write calls to observability tools; cross-team case with owner review requested and rung ≥A2), on which fixture repos, with which metrics and pass thresholds (exploration steps, doc tokens per flow, leak rate, rework; phase split ≤1.2× one-session tokens with more blocking findings and zero guessed decisions) with and without the baseline, and what result would falsify the routing hypothesis?
 
 Context: README "Eval ideas" and study section; research-topics §9 seed 13; research-inner §5 eval ideas; skill-repo `evals/cases/` shape; claims-ledger "Eval hooks" (one comparison per claim), C-24, C-77; research-noise §6 (pointer vs page, profile on/off, heavy spec vs topic brief); research-quality-gates §12 (fix a failing lint); research-flows §8; research-orchestration §10 ("Phase-split cost and quality eval" folded in here); research-ops §16; research-sociotech §10; research-cost §10.
-Blocked by: Measuring exploration cost in skill evals; AGENTS.md block and routing rows; Structural-fit review contract; Reviewer fan-out and vertical-flow recipe; Depth dial and docs budgets; Flow loading profiles; Command contract and quality gates; Flow skill ↔ baseline flow profiles; Orchestrator ownership and phase execution; Secure-coding defaults preset.
+Blocked by: Measuring exploration cost in skill evals; Measures for the objective; When unticketed work needs a ticket; AGENTS.md block and routing rows; Structural-fit review contract; Reviewer fan-out and vertical-flow recipe; Depth dial and docs budgets; Flow loading profiles; Command contract and quality gates; Flow skill ↔ baseline flow profiles; Orchestrator ownership and phase execution; Secure-coding defaults preset.
 
 ### SKILL.md and references split
 `wayfinder:prototype`
@@ -519,7 +551,7 @@ Blocked by: Measuring exploration cost in skill evals; AGENTS.md block and routi
 What stays in SKILL.md (flow, modes, rules) and what moves to `references/` (topics, question presets incl. tuning and cost questions, style kits, testing-principles, glossary presets, fine-tune incl. prune, collapse and git-signal rules, templates incl. topic brief, ops contract, PIR and evidence block, flow pool with `references/flows/<flow>.md` and `references/flows/harness.md`), so SKILL.md stays well under 500 lines and each reference loads only when its step needs it? Judged on an outline with line estimates.
 
 Context: README "Skill packaging"; research-inner §3 (skill-repo sizes, test-enforced limits); csharp-skills `dotnet-solid-review/references/`; research-noise §6; research-flows §8; research-ops §16; research-glossary §10. Packaging of the flow skills themselves belongs to "Cross-harness skill packaging and switching".
-Blocked by: Evidence gate for presets; Workflow pointers or pages; Question-round mechanics; Command contract and quality gates; Testing and principles presets; Greenfield path; Adopting existing docs; Depth dial and docs budgets; Flow loading profiles; Baseline freeze and drift contract; Structural-fit review contract; Reviewer fan-out and vertical-flow recipe; Where review checks live per harness; Autonomy ladder and auto-merge eligibility; Rule escalation and retirement on fine-tune; Page pruning and collapse on fine-tune; Verify step and reader test; Cross-harness skill packaging and switching; Flow skill ↔ baseline flow profiles; Glossary pages and engineering term presets; Ownership and socio-technical fit; Operational contract per boundary; Ship-and-observe evidence and observe phase; Incident and post-mortem flows; Orchestrator ownership and phase execution; Fine-tune git signals and divergence report; Secure-coding defaults preset.
+Blocked by: Evidence gate for presets; Workflow pointers or pages; Question-round mechanics; Command contract and quality gates; Testing and principles presets; Greenfield path; Adopting existing docs; Depth dial and docs budgets; Flow loading profiles; Baseline freeze and drift contract; Structural-fit review contract; Reviewer fan-out and vertical-flow recipe; Where review checks live per harness; Autonomy ladder and auto-merge eligibility; Rule escalation and retirement on fine-tune; Page pruning and collapse on fine-tune; Verify step and reader test; Cross-harness skill packaging and switching; Flow skill ↔ baseline flow profiles; Glossary pages and engineering term presets; Ownership and socio-technical fit; Operational contract per boundary; Ship-and-observe evidence and observe phase; Incident and post-mortem flows; Orchestrator ownership and phase execution; Fine-tune git signals and divergence report; Secure-coding defaults preset; Keeping baseline and flow skills aligned.
 
 ## Wiring
 
@@ -532,6 +564,7 @@ Full Blocked-by set per ticket. No cycles; every title above appears once.
 - Style-kit depth ← none
 - Harness capability matrix ← none
 - Measuring exploration cost in skill evals ← none
+- Measures for the objective ← none
 - Agent access to production signals ← none
 - Evidence gate for presets ← Core and conditional topics per project type
 - Workflow pointers or pages ← Core and conditional topics per project type; Flow pool and phase catalog
@@ -568,8 +601,10 @@ Full Blocked-by set per ticket. No cycles; every title above appears once.
 - Rule escalation and retirement on fine-tune ← Baseline freeze and drift contract; Structural-fit review contract; Review verdict record and evidence harvest; Autonomy ladder and auto-merge eligibility; Command contract and quality gates; Incident and post-mortem flows; Fine-tune git signals and divergence report
 - Page pruning and collapse on fine-tune ← Baseline freeze and drift contract; Depth dial and docs budgets; Flow loading profiles; Review verdict record and evidence harvest; Fine-tune git signals and divergence report
 - Verify step and reader test ← File layout, frontmatter and stable IDs; AGENTS.md block and routing rows; Structural-fit review contract; Flow loading profiles; Command contract and quality gates; Operational contract per boundary; Flow skill ↔ baseline flow profiles
-- Evals with and without the baseline ← Measuring exploration cost in skill evals; AGENTS.md block and routing rows; Structural-fit review contract; Reviewer fan-out and vertical-flow recipe; Depth dial and docs budgets; Flow loading profiles; Command contract and quality gates; Flow skill ↔ baseline flow profiles; Orchestrator ownership and phase execution; Secure-coding defaults preset
-- SKILL.md and references split ← Evidence gate for presets; Workflow pointers or pages; Question-round mechanics; Command contract and quality gates; Testing and principles presets; Greenfield path; Adopting existing docs; Depth dial and docs budgets; Flow loading profiles; Baseline freeze and drift contract; Structural-fit review contract; Reviewer fan-out and vertical-flow recipe; Where review checks live per harness; Autonomy ladder and auto-merge eligibility; Rule escalation and retirement on fine-tune; Page pruning and collapse on fine-tune; Verify step and reader test; Cross-harness skill packaging and switching; Flow skill ↔ baseline flow profiles; Glossary pages and engineering term presets; Ownership and socio-technical fit; Operational contract per boundary; Ship-and-observe evidence and observe phase; Incident and post-mortem flows; Orchestrator ownership and phase execution; Fine-tune git signals and divergence report; Secure-coding defaults preset
+- Keeping baseline and flow skills aligned ← Flow skill ↔ baseline flow profiles; Cross-harness skill packaging and switching; Baseline freeze and drift contract
+- When unticketed work needs a ticket ← Flow pool and phase catalog; Autonomy ladder and auto-merge eligibility
+- Evals with and without the baseline ← Measuring exploration cost in skill evals; Measures for the objective; When unticketed work needs a ticket; AGENTS.md block and routing rows; Structural-fit review contract; Reviewer fan-out and vertical-flow recipe; Depth dial and docs budgets; Flow loading profiles; Command contract and quality gates; Flow skill ↔ baseline flow profiles; Orchestrator ownership and phase execution; Secure-coding defaults preset
+- SKILL.md and references split ← Evidence gate for presets; Workflow pointers or pages; Question-round mechanics; Command contract and quality gates; Testing and principles presets; Greenfield path; Adopting existing docs; Depth dial and docs budgets; Flow loading profiles; Baseline freeze and drift contract; Structural-fit review contract; Reviewer fan-out and vertical-flow recipe; Where review checks live per harness; Autonomy ladder and auto-merge eligibility; Rule escalation and retirement on fine-tune; Page pruning and collapse on fine-tune; Verify step and reader test; Cross-harness skill packaging and switching; Flow skill ↔ baseline flow profiles; Glossary pages and engineering term presets; Ownership and socio-technical fit; Operational contract per boundary; Ship-and-observe evidence and observe phase; Incident and post-mortem flows; Orchestrator ownership and phase execution; Fine-tune git signals and divergence report; Secure-coding defaults preset; Keeping baseline and flow skills aligned
 
 ## Not yet specified
 
@@ -578,7 +613,6 @@ Full Blocked-by set per ticket. No cycles; every title above appears once.
 - Monorepo and polyglot shape (per-package pages, affected-only commands, index budget): waits on File layout, frontmatter and stable IDs and Command contract and quality gates.
 - Baseline pages as trusted agent input beyond "read from base" (prompt-injection surface, OWASP LLM01): unclear until Baseline freeze and drift contract and Where review checks live per harness settle.
 - Usage evidence on fine-tune (optional ablation run, session transcripts showing which pages were read): shape depends on Measuring exploration cost in skill evals and Page pruning and collapse on fine-tune.
-- Flow-skill upkeep on fine-tune (drift between flow skills and baseline, adding or retiring pooled flows): shape depends on Cross-harness skill packaging and switching and Flow skill ↔ baseline flow profiles.
 - Repo harness in this repo (which csharp-skills tests, eval configs and install scripts are copied): the repo holds only research today; needed before evals run.
 - "Boundary" vs "module" as the skill's own word (research-glossary §11): only if users push back; waits on Glossary pages and engineering term presets.
 

@@ -59,11 +59,11 @@ Each research file, ticket and brief answers four questions. A finding that answ
 |---|---|---|
 | Baseline | `research-topics`, `research-testing-principles`, `research-frameworks`, `research-quality-gates`, `research-security`, `research-glossary`, `research-sociotech`, `research-ops`, `research-noise`, `topic-groups` | Over-built: 41 topics before one prototype (review-notes §3) |
 | `/deliver` | `research-flows`, `research-orchestration`, `research-harness-grok-antigravity`, `research-agile`, `research-sdlc`, `research-inner` (Repo A) | Cross-harness resume unverified (orchestration §8) |
-| `/unticketed` | `research-flows` §1, §5.2; `research-orchestration` §5 | When ad-hoc work must become a ticket: one rule, no evidence; no eval case besides "stops with needs a ticket" |
-| Feedback loop | `research-frontier` (review), `claims-ledger` §Review loop, `research-quality-gates` (review recipe), `research-noise` (pruning), `research-cost` | Re-tailoring `/deliver` and `/unticketed` when the baseline changes: no research, no ticket. Baseline self-edit guard: none (review-notes §4) |
-| Objective | `research-cost`, `research-web`, `research-github`, `research-gaps` | No measure of the baseline itself: no fixture repos, run counts or rework metric (research-cost §1.5, review-notes §4) |
+| `/unticketed` | `research-flows` §1, §5.2; `research-orchestration` §5 | When ad-hoc work must become a ticket: one rule, no evidence. Ticket: When unticketed work needs a ticket |
+| Feedback loop | `research-frontier` (review), `claims-ledger` §Review loop, `research-quality-gates` (review recipe), `research-noise` (pruning), `research-cost` | Re-tailoring `/deliver` and `/unticketed` when the baseline changes: no research yet. Ticket: Keeping baseline and flow skills aligned. Baseline self-edit guard: none (review-notes §4) |
+| Objective | `research-cost`, `research-web`, `research-github`, `research-gaps` | No measure of the baseline itself: no fixture repos, run counts or rework metric (research-cost §1.5, review-notes §4). Ticket: Measures for the objective |
 
-Next research, in order: the alignment loop (baseline change → which flow lines change, who re-tailors, how a fine-tune detects a stale flow); the eval design for the measures above; the `/unticketed` → ticket threshold.
+Next research, as map tickets (`map-draft.md`): Keeping baseline and flow skills aligned · Measures for the objective (on the frontier) · When unticketed work needs a ticket.
 
 ### Shape
 
@@ -203,7 +203,7 @@ Open security questions (research-security §13, each also on its map ticket):
 
 | File | Holds |
 |---|---|
-| `map-draft.md` | Wayfinder map draft, 45 tickets, wiring checked (no dangling titles, no cycles, frontier matches) |
+| `map-draft.md` | Wayfinder map draft, 48 tickets, wiring checked (no dangling titles, no cycles, frontier matches) |
 | `claims-ledger.md` | 119 claims with unique IDs (C-1–C-78, G-1–6, CC-1–8, S-1–13), critics, admission gate, demotions, eval hooks, ID history |
 | `topic-groups.md` | 10 topic groups, phase matrix, question order, layout |
 | `review-notes.md` | Independent review of the research: purpose, v1 cut, gaps, map shape, open questions. Its cuts and merges are not applied |
