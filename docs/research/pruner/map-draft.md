@@ -62,6 +62,8 @@ Which topics are core for every project type, which are conditional on which det
 
 Decided (decisions.md): natural grain is the setup preset: as-is shape plus a direction per boundary; gaps to wanted rules become dated DV-n, never forced; the as-is/to-be topic is therefore core, not conditional.
 
+Open (research-security §13 Q1): T19a secure-coding defaults core whenever an edge or datastore is detected (SEC-1), or conditional with a stronger preset?
+
 Context: README "Topic tiers"; research-gaps §1–§2; research-topics §2–§3, §8; research-testing-principles §4 (T24a–f, T36–T40); claims-ledger C-3, C-13, C-11 and C-9 (quality goals and principles demoted to preset), C-1, C-62, C-72, CC-1, S-11; research-sdlc §1 per-phase table, §3 gaps 8–9; research-quality-gates §12 (the command contract moves to "Command contract and quality gates" and stays core); research-ops §8 (tiers per type), §16; research-cost §4 (20% core set), §10; research-sociotech §6; topic-groups §1–§2 (dedupe, tiers per topic), §6; decisions.md agile, static-analysis, operations and socio-technical bullets; research-security §3: T19 splits into T19a secure-coding defaults, core when an edge or datastore is detected (SEC-1), and T19b trust-boundary table + threat-model link, conditional.
 Blocked by: none.
 
@@ -184,6 +186,8 @@ What does the quality-gates table record (check, local command, CI job, lane, th
 
 Decided (decisions.md): every recorded check is labelled `mechanical` (project command, exit code, same locally and in CI) or `judgment` (reviewer against cited IDs).
 
+Open (research-security §13 Q2): may setup record a project grep as a `mechanical` "Checked by" when no analyzer exists, or does that count as installing tooling and go to the fog list instead (SEC-8)?
+
 Context: research-quality-gates §1–§5, §7–§10; decisions.md static-analysis bullet; claims-ledger C-2, C-4, C-44, C-48–C-54 (table and flow lines core preset; task-name IDs, lanes and gap fog lines preset); research-testing-principles §2.4, T24d (test lanes); research-gaps #1; topic-groups §1 (one lane vocabulary); research-security §6: security analyzers detected and linked as `mechanical`, never installed; whether a project grep counts as "Checked by" (SEC-8).
 Blocked by: Core and conditional topics per project type; File layout, frontmatter and stable IDs.
 
@@ -222,7 +226,9 @@ Blocked by: Core and conditional topics per project type; One rule list or P-n b
 
 ## Question
 
-Which ≤6 rows does setup write when an edge or datastore is detected (SQL escape hatches and dynamic identifiers, ingress validation at the border with typed DTOs and unknown fields, authz per object, resource limits, crypto and secrets, agent rows), what does each detect and ask, when do rows move from `cross-cutting.md`/`principles.md` to their own `security.md`, and do existing holes found at setup become dated DV-n or always a `security-fix` ticket? Each row names the project's own safe helper, allowed raw-call folders, limit numbers or check command; generic OWASP wording fails the admission gate (SEC-2). Open: unknown-field rejection strict by default or tolerant where public contracts exist (G4.2).
+Which ≤6 rows does setup write when an edge or datastore is detected (SQL escape hatches and dynamic identifiers, ingress validation at the border with typed DTOs and unknown fields, authz per object, resource limits, crypto and secrets, agent rows), what does each detect and ask, when do rows move from `cross-cutting.md`/`principles.md` to their own `security.md`, and do existing holes found at setup become dated DV-n or always a `security-fix` ticket? Each row names the project's own safe helper, allowed raw-call folders, limit numbers or check command; generic OWASP wording fails the admission gate (SEC-2).
+
+Open (research-security §13 Q3, Q4): unknown-field rejection strict by default, or tolerant where public contracts exist (G4.2)? Critical holes found at setup: dated DV-n, or always a `security-fix` ticket (SEC-13)?
 
 Context: research-security §3–§9, §13; claims-ledger SEC-1–SEC-14; research-gaps #10, #11; research-topics T19; decisions.md natural-grain bullet (DV-n) and "objective gates" bullet (mechanical vs judgment).
 Blocked by: Core and conditional topics per project type; One rule list or P-n beside AD-n; Command contract and quality gates.

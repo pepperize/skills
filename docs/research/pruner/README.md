@@ -173,6 +173,13 @@ Eval ideas: greenfield with no code; existing repo with no style stated; contrad
 
 Tracked in [`map-draft.md`](map-draft.md), the source of truth: one ticket per open decision, with wiring and frontier.
 
+Open security questions (research-security §13, each also on its map ticket):
+
+1. T19a secure-coding defaults core whenever an edge or datastore is detected, or conditional with a stronger preset? (Core and conditional topics per project type)
+2. May a project grep count as a `mechanical` "Checked by" when no analyzer exists, or is that installing tooling? (Command contract and quality gates)
+3. Unknown-field rejection strict by default, or tolerant where public contracts exist? (Secure-coding defaults preset)
+4. Critical holes found at setup: dated DV-n, or always a `security-fix` ticket? (Secure-coding defaults preset)
+
 ## Research round 2
 
 | File | Gist |
@@ -200,6 +207,7 @@ Tracked in [`map-draft.md`](map-draft.md), the source of truth: one ticket per o
 | `claims-ledger.md` | 119 claims with unique IDs (C-1–C-78, G-1–6, CC-1–8, S-1–13), critics, admission gate, demotions, eval hooks, ID history |
 | `topic-groups.md` | 10 topic groups, phase matrix, question order, layout |
 | `review-notes.md` | Independent review of the research: purpose, v1 cut, gaps, map shape, open questions. Its cuts and merges are not applied |
+| `review-notes-2.md` | Second independent pass, same questions; mostly overlaps `review-notes.md`, `decisions.md` wins where they differ |
 | `proposals/` | External proposals kept as received, each with a `fit.md`: sdlc-architect, pruner (open questions in `pruner/fit.md` §7, `pruner/challenge.md`) |
 | `briefs/validate-open.md` | Self-contained prompt for other agents to challenge the design |
 
