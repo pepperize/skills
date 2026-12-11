@@ -341,7 +341,7 @@ What keeps it there:
 
 | Ticket | Why |
 |---|---|
-| Measuring exploration cost in pep evals | Skill evaluation, not project content |
+| Measuring exploration cost in skill evals | Skill evaluation, not project content |
 | Evals with and without the baseline | Same |
 | SKILL.md and references split | Skill packaging |
 | Question-round mechanics | Skill process; drives §4 of this file |

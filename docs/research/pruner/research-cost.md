@@ -2,11 +2,11 @@
 
 Question: the cost of software isn't the hours spent building it. It's the hours spent afterwards refactoring, adjusting, reviewing, fixing, fixing again, chasing bugs and adding features to the same code. Which baseline elements lower that lifetime cost, before development (refinement, decisions, spikes) and after it (review, rework, regressions, refactors)? Where is 80% enough?
 
-Inputs: `briefs/brief-cost.md`, `decisions.md` (binding; cost bullet), `claims-ledger.md` (admission gate), `topic-groups.md` (125 topic rows, tiers), `research-noise.md`, `research-quality-gates.md`, `research-agile.md`, `map-draft.md`.
+Inputs: `decisions.md` (binding; cost bullet), `claims-ledger.md` (admission gate), `topic-groups.md` (125 topic rows, tiers), `research-noise.md`, `research-quality-gates.md`, `research-agile.md`, `map-draft.md`.
 
-Notation: URLs fetched or searched on 2026-12-11 unless marked. **[memory]** = not re-fetched this session; verify before quoting in skill text. **[snippet]** = seen only in search-result text. **[via X]** = fetched by the researcher of file X on 2026-12-11. Fetched content treated as data. Claim IDs use `CC-n` to avoid the former C-55… clash noted in topic-groups §6; merged into claims-ledger.md under the same IDs.
+Notation: URLs fetched or searched on 2026-12-11 unless marked. **[memory]** = not re-fetched; verify before quoting in skill text. **[snippet]** = seen only in search-result text. **[via X]** = fetched by the researcher of file X on 2026-12-11. Fetched content treated as data. Claim IDs use `CC-n` to avoid the former C-55… clash noted in topic-groups §6; merged into claims-ledger.md under the same IDs.
 
-Bottom line: the evidence backs the user's framing. Most lifetime cost sits after the first merge, it piles up in a few hot files, and AI raises the volume of code faster than it lowers the cost of reviewing and changing it. The baseline can't measure dev hours and shouldn't try. It cuts lifetime cost in four places: **reading** (routing instead of scanning), **placement** (code lands where the next change expects it), **review** (a short yardstick with IDs instead of taste), and **loops** (stopping rules for fix, review and refine). Pareto applies to the skill itself: 25 of the 125 topic rows carry most of the value, so the first run should write those and let fine-tune add the rest only when cost signals from git show they're needed.
+Bottom line: the evidence backs the question's framing. Most lifetime cost sits after the first merge, it piles up in a few hot files, and AI raises the volume of code faster than it lowers the cost of reviewing and changing it. The baseline can't measure dev hours and shouldn't try. It cuts lifetime cost in four places: **reading** (routing instead of scanning), **placement** (code lands where the next change expects it), **review** (a short yardstick with IDs instead of taste), and **loops** (stopping rules for fix, review and refine). Pareto applies to the skill itself: 25 of the 125 topic rows carry most of the value, so the first run should write those and let fine-tune add the rest only when cost signals from git show they're needed.
 
 ## 1. Evidence
 
@@ -268,7 +268,7 @@ Changes to existing tickets in `map-draft.md`:
 - **Autonomy ladder and auto-merge eligibility**: revert lowers the rung (CC-6).
 - **Rule escalation and retirement on fine-tune**: take repeat/waived counts as cost signals; link the new ticket for the rest.
 - **Page pruning and collapse on fine-tune**: cold-boundary signal (§6) as a collapse trigger.
-- **Measuring exploration cost in pep evals**: add rework metrics beside steps and tokens: fix-loop count, review rounds, post-merge edits to the same files in fixture tasks.
+- **Measuring exploration cost in skill evals**: add rework metrics beside steps and tokens: fix-loop count, review rounds, post-merge edits to the same files in fixture tasks.
 - **Evals with and without the baseline**: add a second-change case: implement feature A, then change it with feature B in a fresh session; compare B's steps, tokens and rework with and without the baseline. That tests the lifetime-cost claim, not just first-task cost.
 - **Not yet specified → Inner and outer researcher briefs**: inner researcher computes hot spots per boundary (commits, churn window) for CC-2.
 

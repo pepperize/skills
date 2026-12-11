@@ -237,7 +237,7 @@ Return: ≤1.5k tokens; cite IDs, don't quote pages
 How to measure that a flow loads only that:
 - **Static (setup verify, markdown-only):** sum est. tokens of each profile's listed pages; fail over budget; every listed path exists; every routed page appears in some profile (else collapse candidate).
 - **Reader test:** the docs-only subagent gets a task per flow and must name the pages it would load; compare with the profile.
-- **Dynamic (evals, "Measuring exploration cost in pep evals"):** from transcripts, count Read calls under `docs/`, doc tokens loaded, pages read outside the profile (leak rate), steps before first relevant source file. Compare no docs / block only / block + profiles. Pass: simple PR ≤2k doc tokens, leak rate ≤1 page, steps not worse than no docs.
+- **Dynamic (evals, "Measuring exploration cost in skill evals"):** from transcripts, count Read calls under `docs/`, doc tokens loaded, pages read outside the profile (leak rate), steps before first relevant source file. Compare no docs / block only / block + profiles. Pass: simple PR ≤2k doc tokens, leak rate ≤1 page, steps not worse than no docs.
 - **Optional on fine-tune:** if the user points at session transcripts, the same counts, reported, never stored beyond `review-log.md`.
 
 ## 5. Anti-patterns the skill must not produce
@@ -272,7 +272,7 @@ Changes to existing tickets in `map-draft.md`:
 - **Structural-fit review contract**: reviewer loads by the review profile only; verdicts cite IDs so 3.6 can count them; `review-log.md` one line per verdict.
 - **Rule escalation and retirement on fine-tune**: absorb 3.3 (prune/merge), 3.6 (ignored-rule thresholds: violated ≥2, waived ≥2, uncited 2 runs), 3.7 (collapse into index).
 - **Verify step and reader test**: add static profile check (paths, sums vs budget, every page routed) and a reader-test question per flow ("which pages would you load for a PR in B?").
-- **Measuring exploration cost in pep evals**: add doc tokens per flow and leak rate (pages read outside profile) to the metrics.
+- **Measuring exploration cost in skill evals**: add doc tokens per flow and leak rate (pages read outside profile) to the metrics.
 - **Evals with and without the baseline**: add cases: `pointer` vs `page` depth for one topic; profile on vs off for a small PR; heavy spec (spec-kit-like folder) vs topic brief on the same task, measuring tokens, steps and review lines.
 - **SKILL.md and references split**: `references/templates/topic-brief.md`; tuning questions in `references/question-presets.md`; prune and collapse rules in `references/fine-tune.md`.
 

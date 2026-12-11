@@ -2,7 +2,7 @@
 
 Deepens research-sdlc.md §2 "Agile agreements and the autonomy ladder". It checks that section's [memory] claims, fills gaps on DoR/DoD shape, splitting, sizing, vendor approval models and PR evidence, and refines its two proposed tickets. Binding: decisions.md (agile, static analysis and review bullets); the admission gate in claims-ledger.md.
 
-Notation: all URLs fetched or searched on 2026-12-11 unless marked. **[memory]** = not re-fetched this session. **[snippet]** = seen only in search-result text, not the page.
+Notation: all URLs fetched or searched on 2026-12-11 unless marked. **[memory]** = not re-fetched. **[snippet]** = seen only in search-result text, not the page.
 
 ## 0. Verdict on research-sdlc §2
 
@@ -30,7 +30,7 @@ Notation: all URLs fetched or searched on 2026-12-11 unless marked. **[memory]**
 ### 1.2 Definition of Done
 
 - Scrum Guide: DoD is "a formal description of the state of the Increment when it meets the quality measures required for the product". One per product; teams may add stricter ones. https://scrumguides.org/scrum-guide.html
-- The Guide has no per-boundary or per-change-type DoD. Splitting it is our extension, justified by evidence that agent PR acceptance differs by task type (docs 82.1% vs feature 66.1%; Pinna et al., https://arxiv.org/abs/2602.08915, v2 May 2026) and that revisions cluster in "bug fixes, documentation, and adherence to project-specific standards" (Watanabe et al., https://arxiv.org/abs/2509.14745, v3 Feb 2026).
+- The Guide has no per-boundary or per-change-type DoD. Splitting it is a baseline extension, justified by evidence that agent PR acceptance differs by task type (docs 82.1% vs feature 66.1%; Pinna et al., https://arxiv.org/abs/2602.08915, v2 May 2026) and that revisions cluster in "bug fixes, documentation, and adherence to project-specific standards" (Watanabe et al., https://arxiv.org/abs/2509.14745, v3 Feb 2026).
 
 **Making a DoD agent-checkable.** Every row gets an *Evidence* and a *Checked by* cell, the same contract as AD-n "Checked by" (claims-ledger C-4, gate test 4):
 
@@ -74,7 +74,7 @@ needs-triage ─▶ (DoR passes?) ─yes─▶ ready-for-agent ─▶ agent sess
 |---|---|---|
 | SPIDR (Cohn, https://www.mountaingoatsoftware.com/blog/five-simple-but-powerful-ways-to-split-user-stories) | Spikes, Paths, Interfaces, Data, Rules | Spike = a research-only agent task whose output is a split, not code |
 | Humanizing Work guide (Lawrence, https://www.humanizingwork.com/the-humanizing-work-guide-to-splitting-user-stories/) | Workflow steps, Operations, Business rule variations, Variations in data, Data entry methods, Major effort, Simple/complex, Defer performance, Break out a spike | Prefer splits that expose low-value parts or give equal sizes |
-| Baseline-specific (ours, untested) | **One boundary per story**, or state the cross-boundary delta; **separate structural from behavioural** (rule change / new boundary first, as A3; feature on top, as A1) | Lets the protected or structural slice go to a human while the rest stays agent work |
+| Baseline-specific (untested) | **One boundary per story**, or state the cross-boundary delta; **separate structural from behavioural** (rule change / new boundary first, as A3; feature on top, as A1) | Lets the protected or structural slice go to a human while the rest stays agent work |
 
 Only the baseline-specific heuristics are the skill's to write; SPIDR and the flowchart are linked from the refinement pointer, not copied.
 
@@ -87,7 +87,7 @@ Only the baseline-specific heuristics are the skill's to write; SPIDR and the fl
 
 ### 2.4 WIP limits for agents
 
-- No study found on WIP limits for agents. Two hazards are concrete: parallel stories that share an integration-test database (Repo A testing.md; research-gaps #13), and review queue growth (above).
+- No study found on WIP limits for agents. Two hazards are concrete: parallel stories that share an integration-test database (Repo A's testing doc; research-gaps #13), and review queue growth (above).
 - Preset: **open agent PRs awaiting human review ≤ N per reviewer** (N asked, default 2; untested) plus the existing "never two runs on the same shared test resource". The board enforces it; the baseline records the number and the shared-resource list.
 
 ## 3. The autonomy ladder
@@ -98,7 +98,7 @@ Only the baseline-specific heuristics are the skill's to write; SPIDR and the fl
 |---|---|---|
 | Sourcegraph (Quinn Slack, 2023-10-04, https://sourcegraph.com/blog/levels-of-code-ai) | L0 none … L3 supervised automation (human reviews final output) … L4 full automation (humans no longer review code) … L5 AI-led | SAE-style, per tool |
 | Swarmia (Holkeri, 2026-03-19, https://swarmia.com/blog/five-levels-ai-agent-autonomy) | Assistive, conversational, task agent, autonomous teammate, agentic avalanche | "Higher isn't always better": match level to task clarity; higher levels add review burden |
-| Dash0 (Blackmore, 2026-11-09, https://dash0.com/knowledge/the-six-levels-of-agentic-software-engineering) | L1–L5 with **L3.5 "selective auto-merge"**: routine PRs in qualifying services merge; humans review only high-risk services and out-of-policy changes | Closest to our ladder: eligibility per service (boundary) |
+| Dash0 (Blackmore, 2026-11-09, https://dash0.com/knowledge/the-six-levels-of-agentic-software-engineering) | L1–L5 with **L3.5 "selective auto-merge"**: routine PRs in qualifying services merge; humans review only high-risk services and out-of-policy changes | Closest to the baseline ladder: eligibility per service (boundary) |
 | Anthropic, measuring autonomy (2026-02-18) | Empirical, no levels | Auto-approve grows with experience (≈20% → >40% of sessions); "too early to mandate specific interaction patterns" |
 | Academic | LACG L0–L5; Berkeley RDI code/pipeline/demand autonomy (https://rdi.berkeley.edu/assets/position-auto-sd.pdf) [snippet] | No standard exists |
 | GitHub | No published level scheme found | Copilot docs: agent can't merge; humans review |

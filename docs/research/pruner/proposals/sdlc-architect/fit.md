@@ -1,6 +1,6 @@
 # sdlc-architect proposal: fit against pruner
 
-For: the user and the follower session. Compares [`part-1.md`](part-1.md) with `decisions.md` (binding), `map-draft.md`, `claims-ledger.md` and `follower-notes.md`. Nothing here is binding until the user answers §5. Added as new files only: README, map and ledger don't link here yet.
+Compares [`part-1.md`](part-1.md) with `decisions.md` (binding), `map-draft.md`, `claims-ledger.md` and `review-notes.md`. Nothing here is binding until §5 is settled. Added as new files only: README, map and ledger don't link here yet.
 
 ## 1. Already covered (keep ours)
 
@@ -17,12 +17,12 @@ For: the user and the follower session. Compares [`part-1.md`](part-1.md) with `
 | `audit` / `sync-docs` | Fine-tune mode: drift table, "no change" valid | README §Fine-tune; C-41, C-43 |
 | `gate-check` | Verify step (mechanical + reader test) and structural-fit review | C-33, C-35 |
 | Halt rules, handoff summary | Escalation, `.agents/handoff/<KEY>/` + Status block | C-58; research-flows |
-| Pilot one repo first | Prototype ticket first: Repo A + pep/skills | follower-notes §7 |
+| Pilot one repo first | Prototype ticket first: Repo A + this repo | review-notes §7 |
 
 ## 2. New, worth adopting
 
-1. **Version + managed-file manifest** (`state.yaml`). Fills follower-notes §4 "Frozen undefined: no version marker". Merge with the saved answers file (C-34): one state file holds skill version, managed files with hashes, saved answers. Re-run compares hashes to find human edits inside managed zones.
-2. **Every setup and fine-tune lands as a branch + reviewable diff.** Gives the missing self-edit guard (follower-notes §4): an agent can't bend the baseline it's judged by without a human-approved PR. Fits "no commits without ask".
+1. **Version + managed-file manifest** (`state.yaml`). Fills review-notes §4 "Frozen undefined: no version marker". Merge with the saved answers file (C-34): one state file holds skill version, managed files with hashes, saved answers. Re-run compares hashes to find human edits inside managed zones.
+2. **Every setup and fine-tune lands as a branch + reviewable diff.** Gives the missing self-edit guard (review-notes §4): an agent can't bend the baseline it's judged by without a human-approved PR. Fits "no commits without an explicit ask".
 3. **Non-empty structural delta needs an ADR.** Tightens C-37: "structural delta: none" passes; any AD-n, boundary or placement change links a new or superseding ADR, else the verdict is "needs rule change" (gives C-35 its missing path).
 4. **Explicit failure disposition.** Each failing or skipped check in a flow gets fix / waive (DV-n, reason) / defer (ticket). Closes "check fails outside scope" without silent skips.
 5. **Required evidence per gate.** Add an "Evidence" column to the DoD/ladder rows: which file, command output or link proves the gate (e.g. ADR path, rollback note). Machine-checkable, still markdown.
@@ -32,7 +32,7 @@ For: the user and the follower session. Compares [`part-1.md`](part-1.md) with `
 
 | Proposal | Decision it breaks | Proposed handling |
 |---|---|---|
-| `scripts/` bootstrap, sync, gate-check runners | "Markdown only, no tooling installed" | Allow scripts **inside the skill** only (pep precedent: `dotnet-agent-instructions` bundles an idempotent marker installer), never copied into the project. Optional: the agent can do the same by hand |
+| `scripts/` bootstrap, sync, gate-check runners | "Markdown only, no tooling installed" | Allow scripts **inside the skill** only (precedent in the language skill packs: `dotnet-agent-instructions` bundles an idempotent marker installer), never copied into the project. Optional: the agent can do the same by hand |
 | `templates/` with CI workflows | "No CI, no generators"; README §Out: tool and CI setup | Drop. The quality-gates table records existing CI jobs |
 | PR/commit templates | Workflow pointers: link existing owner doc first | Opt-in workflow page, not a `.github/` template |
 | `docs/sdlc/gates.yaml`, `state.yaml` | Markdown only | Gates stay a markdown table with stable IDs. State file: markdown frontmatter or YAML, ask (§5) |
@@ -55,7 +55,7 @@ Not written into `map-draft.md` (existing file). Fold in on the next consolidati
 
 Claims to add to the ledger: state manifest, branch-only baseline changes, delta→ADR, failure disposition (next free IDs at consolidation).
 
-## 5. Questions for the user
+## 5. Open questions
 
 1. Scripts: none, or skill-side helpers only (never in the project)?
 2. State file: YAML (`docs/architecture/state.yaml`) or markdown frontmatter on `index.md`?

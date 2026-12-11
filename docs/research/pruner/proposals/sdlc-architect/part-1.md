@@ -1,6 +1,6 @@
 # Proposal: Git-First SDLC Architecture & Maintenance Skill (part 1)
 
-Source: external proposal, pasted by the user on 2026-12-11. Kept as received; the fit against this research is in [`fit.md`](fit.md).
+Source: external proposal, received 2026-12-11. Kept as received; the fit against this research is in [`fit.md`](fit.md).
 
 ## Objective
 

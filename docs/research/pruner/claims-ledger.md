@@ -2,7 +2,7 @@
 
 Every element the skill would adopt into its flow or its output, with its source, its strongest critic, the evidence, a verdict and the signal that would falsify it. Inputs: `README.md`, `decisions.md` (binding), `map-draft.md`, `research-*.md` in this folder.
 
-Evidence: **measured** (Gloaguen ICLR 2026, Lulla 2026) · **vendor guidance** · **practitioner** · **our experience** (Repo B, Repo A, user decisions) · **untested**.
+Evidence: **measured** (Gloaguen ICLR 2026, Lulla 2026) · **vendor guidance** · **practitioner** · **our experience** (Repo B, Repo A, decisions.md) · **untested**.
 Verdict: **core preset** (always written) · **preset** (option 1, user may drop) · **opt-in** (offered, off by default) · **reject**.
 
 ## Output content
@@ -229,7 +229,7 @@ Verdicts weaker than README or map draft imply:
 
 ## Eval hooks
 
-Claims that need a with/without eval (see "Evals with and without the baseline", "Measuring exploration cost in pep evals"):
+Claims that need a with/without eval (see "Evals with and without the baseline", "Measuring exploration cost in skill evals"):
 
 | Claim | Compare | Metric |
 |---|---|---|

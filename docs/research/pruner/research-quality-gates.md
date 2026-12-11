@@ -10,7 +10,7 @@ Bottom line: the baseline owns one small table, **check → exact local command 
 
 ## 1. Check catalog
 
-Speed is typical for a mid-size repo [memory unless cited]. Scope: **file** = can run on changed files only; **affected** = needs the changed projects plus dependents; **whole** = needs the full program or graph (diff gate only through a baseline or new-code filter). Flow steps follow the user's set: dev, test, fix, review (plus the merge gate).
+Speed is typical for a mid-size repo [memory unless cited]. Scope: **file** = can run on changed files only; **affected** = needs the changed projects plus dependents; **whole** = needs the full program or graph (diff gate only through a baseline or new-code filter). Flow steps: dev, test, fix, review (plus the merge gate).
 
 | Check | Purpose | Speed | Scope | Flow steps | Notes |
 |---|---|---|---|---|---|

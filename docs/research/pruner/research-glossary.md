@@ -1,6 +1,6 @@
 # pruner: glossary research
 
-Input: decisions.md glossary bullet (binding), claims-ledger (admission gate), research-topics T9, topic-groups G4, research-testing-principles §2.2 and §3.1, mattpocock `domain-modeling` and `codebase-design`. Fetched pages were read on 2026-12-11. `[memory]` marks facts not checked against the source in this session (mostly book wording and page numbers).
+Input: decisions.md glossary bullet (binding), claims-ledger (admission gate), research-topics T9, topic-groups G4, research-testing-principles §2.2 and §3.1, mattpocock `domain-modeling` and `codebase-design`. Fetched pages were read on 2026-12-11. `[memory]` marks facts not re-checked against the source (mostly book wording and page numbers).
 
 ## 0. Results in brief
 
@@ -212,7 +212,7 @@ Greenfield: Q1 the same; Q3 seeds from the pitch, optional.
 - **ADR only when a gate changes.** If an override changes a flow decision (e.g. "refactor may update snapshot files", "unit tests may use the in-memory DB"), the skill proposes a short ADR, since it is hard to reverse and surprising (domain-modeling ADR test). Otherwise the row is enough.
 - **Saved answers.** `.pruner.yml` records `glossary.overrides: [legacy-code, unit-test]` and `glossary.dropped: [...]`, so fine-tune never proposes the preset again (claims-ledger C-34, C-43). Fine-tune may raise an override only when usage contradicts the team's own definition (§7).
 - **Precedence.** Project page > style kit > preset library. A boundary's "Differs from defaults" row > `terms.md`.
-- **Conflict with standards docs.** If a standards doc already defines the term (e.g. Repo A `testing.md`), the row links it (`Source: docs/agents/testing.md`) instead of restating it; one owner per fact.
+- **Conflict with standards docs.** If a standards doc already defines the term (e.g. Repo A's testing doc), the row links it (`Source: <testing doc>`) instead of restating it; one owner per fact.
 
 ## 7. Fine-tune drift signals
 

@@ -1,7 +1,7 @@
 # Frontier-lab and vendor guidance: context, agent-friendly architecture, dev flows
 
 Research for `pruner`. Accessed 2026-12-11. Gloaguen et al. (ICLR 2026) and Lulla et al. (2026) are left out on purpose.
-"Date" is the publish date, or "undated (live docs)" with any last-updated stamp. Lines marked [secondary] come from press or search snippets only. Lines marked [memory] are older posts I did not fetch again.
+"Date" is the publish date, or "undated (live docs)" with any last-updated stamp. Lines marked [secondary] come from press or search snippets only. Lines marked [memory] are older posts not re-fetched.
 
 ## Sources
 

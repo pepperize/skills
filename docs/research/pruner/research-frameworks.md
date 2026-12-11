@@ -152,7 +152,7 @@ Date: 2026-12-11. Secondary sources only. Paraphrased, URLs per claim.
 - **ABB:** a required capability, which shapes the specification of SBBs. **SBB:** a concrete component, vendor or home-grown, that realises an ABB. https://pubs.opengroup.org/architecture/togaf90-doc/m/chap37.html (via search snippet), https://support.unicomsi.com/manuals/systemarchitect/114111/Architecting_and_designing/TOGAF1307927.html (via search snippet)
 - **Enterprise Continuum:** an Architecture Continuum of reusable assets and a Solutions Continuum of SBBs. https://en.wikipedia.org/wiki/The_Open_Group_Architecture_Framework
 - **Architecture Repository:** includes the Architecture Landscape, Reference Library, Standards Information Base, Architecture Requirements Repository and Governance Log. https://pubs.opengroup.org/architecture/togaf91-doc/m/chap41.html (via search snippet)
-- **Decision log:** TOGAF has no separate artifact by that name that I could find. The closest is the *Governance Log*, which records governance activity. **[unverified]** The 9.x Governance Log includes a decision log and compliance assessments.
+- **Decision log:** TOGAF has no separate artifact by that name (none found). The closest is the *Governance Log*, which records governance activity. **[unverified]** The 9.x Governance Log includes a decision log and compliance assessments.
 
 ### Architecture principles template
 - **Name:** memorable, with no technology platform in the name or statement.

@@ -1,16 +1,16 @@
-# pruner proposals: follower's challenge
+# pruner proposals: challenge
 
-For: the user. Challenges `part-1.md`, `fit.md` and `../sdlc-architect/` against decisions.md and the research. Proposes, decides nothing.
+Challenges `part-1.md`, `fit.md` and `../sdlc-architect/` against decisions.md and the research. Proposes, decides nothing.
 
 ## Where the metaphor helps
 - It gives one test for every addition: *does this wire guide growth, or does it slow routine commits?* (fit.md §2). Keep it as SKILL.md's opening line and as the admission gate's fifth question.
 - **Natural grain** is the strongest new idea, and fit.md misses it. Brownfield setup records the **as-is** shape plus a **direction** (wire), never a target that forces rip-and-replace. Gaps from today become dated DV-n deviations (S-13 shape), not violations. Today as-is/to-be is only a conditional topic (research-gaps #8). Make it the setup preset.
 - **Guide wires are fitness functions** (Ford/Parsons, *Building Evolutionary Architectures*; research-gaps #18). That's established vocabulary with literature behind it. Validate this mapping instead of inventing gate words.
-- **Many gardeners** names a gap nobody owns: two PRs cutting the same AD-n or boundary page, and parallel agents disagreeing (follower-notes §4). Ticket it.
+- **Many gardeners** names a gap nobody owns: two PRs cutting the same AD-n or boundary page, and parallel agents disagreeing (review-notes §4). Ticket it.
 
 ## Where the metaphor hurts
 - **Vocabulary sprawl.** Seed / tend / prune, Trim / Shape / Re-wire, wires, shears, soil and roots add about 10 words that agents must load and humans must learn, on top of AD-n, DV-n, B-x, A0–A3 and F1–F9. Metaphor belongs in names and the opening line. Rules use plain words, otherwise it fails the token budget (C-24).
-- **"Objective" gates are only half true.** Project commands (lint, tests) are objective. The structural-fit verdict is LLM judgment. Label the two kinds of gate: *mechanical* and *judgment*. Don't sell judgment gates as objective; measure their precision (follower-notes §5).
+- **"Objective" gates are only half true.** Project commands (lint, tests) are objective. The structural-fit verdict is LLM judgment. Label the two kinds of gate: *mechanical* and *judgment*. Don't sell judgment gates as objective; measure their precision (review-notes §5).
 - **"Continuously run" needs a trigger**, or it never runs. Proposal: `deliver` and `unticketed` end with "structural delta ≠ none → queue a prune", plus an opt-in cadence (e.g. monthly). Without that, pruner is setup and nothing else.
 
 ## Challenges to specific points
@@ -27,7 +27,7 @@ For: the user. Challenges `part-1.md`, `fit.md` and `../sdlc-architect/` against
 - Metaphor only: no proposal wording anywhere; plain words and existing IDs. This answers "vocabulary sprawl" and point 1: A0–A3 stays the one scale, the size tiers are dropped (not renamed).
 - "Objective" gates: checks labelled `mechanical` or `judgment`; a judgment finding blocks only with a cited ID plus file evidence.
 - Trigger: `Structural-delta:` commit trailer from `deliver` / `unticketed`; fine-tune lists the non-`none` trailers since its last run; optional cadence; edits on a branch.
-- Mode names: `setup` and `fine-tune` (the user).
+- Mode names: `setup` and `fine-tune`.
 - Natural grain is the setup preset: as-is + direction, gaps as dated DV-n; greenfield records direction only.
 
 ## Still open

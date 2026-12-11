@@ -1,6 +1,6 @@
 # Proposal: `pruner` skill hand-off spec (part 1)
 
-Source: external proposal, pasted by the user on 2026-12-11, written as a hand-off for a worker agent. Kept as received (headings and code blocks tidied). The fit against this research is in [`fit.md`](fit.md). It follows the earlier [`sdlc-architect`](../sdlc-architect/part-1.md) proposal.
+Source: external proposal, received 2026-12-11, written as a hand-off for a worker agent. Kept as received (headings and code blocks tidied). The fit against this research is in [`fit.md`](fit.md). It follows the earlier [`sdlc-architect`](../sdlc-architect/part-1.md) proposal.
 
 ## Goal
 

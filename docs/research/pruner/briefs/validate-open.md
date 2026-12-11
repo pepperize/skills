@@ -1,10 +1,14 @@
 # Open validation prompt for other agents
 
-Paste as is into an agent with different capabilities (deep web research, a different coding harness, code execution). Self-contained: it needs no access to our repo. Ask for the result as one markdown file, `research-validate-<agent>.md`.
+Paste as is into an agent with different capabilities (deep web research, a different coding harness, code execution). Self-contained: it needs no repo access. Ask for the result as one markdown file, `research-validate-<agent>.md`.
 
 ---
 
-You're invited to challenge a design, not to confirm it. We're building **pruner**, an open-source agent skill (github.com/pepperize/skills). It helps humans and coding agents grow a software architecture together, the way gardeners tend a bonsai:
+You're invited to challenge a design, not to confirm it. We're building **pruner**, an open-source, language- and harness-agnostic agent skill. It discovers, establishes and continuously improves a project's tailored SDLC architecture, as three coordinated outputs in the project: a thin, frozen baseline (architecture, engineering principles, quality gates, working agreements, SDLC flows), a tailored `/deliver` skill for ticket-driven work and a tailored `/unticketed` skill for ad-hoc work. The baseline defines how the project works; the skills operationalize it; structural-fit review and continuous feedback keep the three aligned.
+
+**The objective** is to reduce the total cost of change over the software's lifetime (refining, building, reviewing, fixing, re-fixing, extending), while keeping architectural integrity, delivery quality and efficient collaboration between humans and agents. Judge every part of the design by that objective, not by how complete or elegant it is.
+
+Its stance: humans and coding agents grow the architecture together, the way gardeners tend a bonsai:
 - **Wiring and pruning over blueprints:** light guide wires and shears instead of walls.
 - **Shared roots, many gardeners:** check the roots before cutting, leave a note for the next gardener.
 - **Respect the natural grain:** small, reversible steps, no rip-and-replace.
@@ -48,7 +52,8 @@ Our evidence base is thin in places. We lean on Gloaguen et al. (ICLR 2026, arXi
 5. **Guide wires as fitness functions.** Does *Building Evolutionary Architectures* (Ford, Parsons, Kua), with fitness functions, give a better frame than our ad-hoc gates? What about Tidy First, strangler fig, or architecture decision records at scale? Where does the bonsai metaphor mislead?
 6. **Risk tiers and autonomy.** What do teams actually do to let agent PRs auto-merge? What evidence exists on change-fail rates by change type? Is one scale (rung = gates + merge rights) enough, or do change size and merge authority need separate scales?
 7. **Docs that stay alive.** Evidence on doc rot. Does any team or tool prune architecture docs on a schedule, delete rules that are never cited, or detect drift without enforcement tooling? What makes many gardeners (concurrent PRs, parallel agents) collide on shared docs, and what avoids it?
-8. **Blind spots.** What would make pruner fail or be ignored in practice? What is missing that a project needs on day one? What would you cut?
+8. **Measuring the objective.** How would you measure total cost of change for one repo with and without pruner: exploration tokens, review rounds, rework (DORA deployment rework rate), human minutes? Which of these can a small eval read, and which need months of `git log`? What keeps a baseline change and the two flow skills that cite it aligned?
+9. **Blind spots.** What would make pruner fail or be ignored in practice? What is missing that a project needs on day one? What would you cut?
 
 **Rules for your answer:**
 - Cite the source and its date for every claim.

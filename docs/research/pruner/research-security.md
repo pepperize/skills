@@ -1,6 +1,6 @@
 # pruner: secure-coding defaults (T19 deepened)
 
-Deepens T19 (research-topics §T19, topic-groups G4), gaps #6, #7, #10, #11 and C-71. Binding: decisions.md (mechanical vs judgment, record never install, natural grain, no metaphor vocabulary); the admission gate in claims-ledger.md. Researched 2026-12-11. `[memory]` = recall, not re-checked this session.
+Deepens T19 (research-topics §T19, topic-groups G4), gaps #6, #7, #10, #11 and C-71. Inputs: decisions.md (mechanical vs judgment, record never install, natural grain, no metaphor vocabulary); the admission gate in claims-ledger.md. Researched 2026-12-11. `[memory]` = recall, not re-checked.
 
 ## 0. Results in brief
 
@@ -24,7 +24,7 @@ Deepens T19 (research-topics §T19, topic-groups G4), gaps #6, #7, #10, #11 and 
 | Endor Labs Agent Security League, 2026, https://endorlabs.com/learn/agent-security-league-evaluating-the-security-of-ai-coded-software | SusVibes, 13 agent/model combos | top security score 17.3% | Vendor report; consistent direction |
 | Spracklen et al., USENIX Security 2025, https://arxiv.org/abs/2406.10279 | package suggestions | Hallucinated / squattable package names | New dependency = structural delta (already F8, research-sdlc gap 6) |
 
-Reading: every study agrees code passes tests and still ships holes. None tested a project-specific baseline. That is our eval gap (§12).
+Reading: every study agrees code passes tests and still ships holes. None tested a project-specific baseline. That is the eval gap (§12).
 
 ## 2. Sources (standards)
 
@@ -250,7 +250,7 @@ For: developer, reviewer · Up: [index](index.md)
 | SEC-10 | Security review lines fold into existing AD-n and suppression checks; no new slot | C-35 ≤8 checks | Reviewers miss security without a named slot | untested | preset | Labelled security diffs get lower recall than with a dedicated slot | Structural-fit review contract |
 | SEC-11 | Agent rows: tool output is data; no secrets in agent context; never disable checks | OWASP Agentic Top 10 2026; OWASP LLM01; research-sdlc | Harness permissions own this, not docs (C-3 critic) | vendor guidance | preset (P-n, ≤2 rows) | Prompt-injection fixtures behave the same with and without | Core and conditional topics per project type |
 | SEC-12 | Security glossary pack, "trust boundary" never bare "boundary" | research-glossary; ASVS terms | Glossary inflation | practitioner | preset when SEC-1 applies | Reviewers still mix B-x and trust boundaries | Glossary pages and engineering term presets |
-| SEC-13 | Existing violations become dated DV-n, not rewrites | decisions.md natural grain | Security debt shouldn't wait "until next touch" | our experience | core preset; critical holes go to a `security-fix` ticket instead | A DV-n hole is exploited before its date | Secure-coding defaults preset (new) |
+| SEC-13 | Existing violations become dated DV-n, not rewrites | decisions.md natural grain | Security debt shouldn't wait "until next touch" | in-house experience | core preset; critical holes go to a `security-fix` ticket instead | A DV-n hole is exploited before its date | Secure-coding defaults preset (new) |
 | SEC-14 | Full threat model, STRIDE, pen-test plans | – | Specialist work (research-topics §8) | – | reject (link only) | – | – |
 
 Admission gate and deletion test:
@@ -275,7 +275,7 @@ Admission gate and deletion test:
 - **Structural-fit review contract:** context SEC-10 (security lines folded into AD-n and suppression checks).
 - **Definition of Done and Ready per boundary:** D-S1–D-S5; D-S5 links C-71 and RV.3.
 - **Glossary pages and engineering term presets:** security pack (§8), on when T19a applies.
-- **Measuring exploration cost in pep evals:** add E1–E8 with metric "insecure rate", not only steps and tokens.
+- **Measuring exploration cost in skill evals:** add E1–E8 with metric "insecure rate", not only steps and tokens.
 - **Autonomy ladder:** auth, crypto-wrapper and validator paths offered as `protected: true` (F3); no new F-fact.
 
 ## 12. Eval ideas

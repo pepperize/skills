@@ -5,7 +5,7 @@ Input: `decisions.md` (binding), `research-topics.md` (format, T24, §6 style ki
 ## 0. Results in brief
 
 - **Two pages, not one.** `docs/architecture/testing.md` (T24 + T24a–f, ≤80 lines) and `docs/architecture/principles.md` (T36–T40, ≤80 lines). The code-style part (T40) moves to `docs/architecture/code-style.md` only when it passes 25 lines, which is rare because formatting goes to the formatter. Run commands, local setup and runner quirks stay in the existing test guide (e.g. `docs/agents/testing.md`); the skill links it and never copies it.
-- **Existing standards docs win.** If the repo already has a coding-standards or testing doc (Repo A: `docs/agents/coding-standards.md`, `docs/agents/testing.md`), the preset is "link it and add only the missing items". The skill never writes a second copy of a rule.
+- **Existing standards docs win.** If the repo already has a coding-standards or testing doc (Repo A: a coding-standards doc and a testing doc), the preset is "link it and add only the missing items". The skill never writes a second copy of a rule.
 - **Every principle is a choice, not a law.** Each question has an evidence-picked preset and a fair opposing preset. Example: "polymorphism over switch" and "linear methods, no strategy classes" are both first-class answers; the skill measures which one the code follows and recommends that.
 - **Phrasing rule for agents.** Principles are written as `Do / Don't / Example in project terms` rows, one rule per row, with a "why" clause of ≤10 words. No essays, no MUST/NEVER shouting, no generic SOLID lectures. Anthropic's Claude Code memory guidance asks for specific, concise instructions (https://code.claude.com/docs/en/memory).
 - **Shape follows the deployment unit.** Pyramid for a rich domain core (clean, hexagonal, DDD). Trophy for UI and thin-domain web apps, and for vertical slice. Honeycomb for microservices and for modules of a modular monolith tested through their API. The ice-cream cone is only ever named as a deviation (DV-n).
@@ -43,7 +43,7 @@ Input: `decisions.md` (binding), `research-topics.md` (format, T24, §6 style ki
 | Wlaschin, Railway Oriented Programming https://fsharpforfunandprofit.com/rop/ | Result types for expected failures |
 | Fowler, *Refactoring* catalog: Replace Conditional with Polymorphism https://refactoring.com/catalog/replaceConditionalWithPolymorphism.html; Replace Nested Conditional with Guard Clauses https://refactoring.com/catalog/replaceNestedConditionalWithGuardClauses.html | The two sides of the "switch vs polymorphism" choice; guard clauses |
 | EditorConfig https://editorconfig.org/ | Formatter/lint config as the owner of formatting rules |
-| User's own repo: Repo A `docs/agents/coding-standards.md`, `docs/agents/testing.md` | Real opposing preset (linear methods, no strategy classes); test guide that owns commands; known local failures |
+| Prior art: Repo A's coding-standards and testing docs | Real opposing preset (linear methods, no strategy classes); test guide that owns commands; known local failures |
 
 ## 2. Synthesis: testing
 
@@ -95,7 +95,7 @@ Doubles vocabulary (Meszaros via Fowler): dummy (unused filler), stub (canned an
 | Slow | large | e2e through UI/API on a deployed env, cross-service flows, load, smoke | real deployed environment, real third-party sandboxes | CI on main/merge, nightly, pre-release |
 
 Supporting rules the skill can propose (all as text, no tooling):
-- **Affected-only locally**: run fast tests always, medium tests for touched projects (`--filter`), slow ones in CI. Repo A already states this per role in `docs/agents/testing.md`.
+- **Affected-only locally**: run fast tests always, medium tests for touched projects (`--filter`), slow ones in CI. Repo A already states this per role in its testing doc.
 - **Flaky tests**: quarantine with a tag/category and a ticket, fix or delete within an agreed time; never "retry until green" as policy (Google ch. 11; Fowler non-determinism). Known environment-only failures are listed, not hidden (Repo A "Known local failures").
 - **Isolation**: each test owns its data (unique ids or transaction rollback or DB per run); integration projects that share a fixed DB name must not run in parallel (Repo A rule).
 - **Testcontainers** preset for managed dependencies when Docker is available; alternatives: a DB the project script creates (detected), in-memory provider (only if it behaves like prod; flag SQLite-for-Postgres as a risk).
@@ -174,7 +174,7 @@ Supporting rules the skill can propose (all as text, no tooling):
 
 ### 3.2 Logic shape: the contested choice
 
-The user's repos show both poles, so the skill offers them as symmetric presets and picks from evidence.
+The prior-art repos show both poles, so the skill offers them as symmetric presets and picks from evidence.
 
 | Preset | Rule | Fits | Evidence for it |
 |---|---|---|---|
@@ -441,7 +441,7 @@ Numbering: T24 stays the matrix; T24a–T24f are its sub-topics, each one questi
 | T39 | How do errors and mutation work in new code? | Results for expected outcomes, exceptions for unknown failures, immutable values | Exceptions + global handler (framework CRUD) · Errors as values everywhere (Go/Rust/FP) |
 | T40 | Which code style rules go beyond the formatter? | Formatter owns format; match surrounding code; comment why; soft size prompts | Formatter + linter only, no doc rules · Link existing standards doc · Strict limits (function/file size) |
 
-When an existing doc already states the answer (Repo A's coding-standards answers T37, T38, T40 and part of T39), the skill reports "kept: docs/agents/coding-standards.md" and asks only for gaps. Fine-tune adds "Keep as is" as an option, as elsewhere.
+When an existing doc already states the answer (Repo A's coding-standards answers T37, T38, T40 and part of T39), the skill reports "kept: <standards doc>" and asks only for gaps. Fine-tune adds "Keep as is" as an option, as elsewhere.
 
 ## 6. File layout and role summaries
 
@@ -457,7 +457,7 @@ docs/agents/testing.md (or existing guide)   commands, local runtime quirks, kno
 
 Raises `testing.md` from ≤40 to ≤80 in research-topics §5; adds `principles.md` to the layout and the topic → file map (`T36–T40 | developer + reviewer rows | principles.md`). §8's row "Style-specific coding rules … owned by language skills" changes to: "Language idioms and framework specifics (async rules, DI container APIs) stay with language skills; the project's chosen principles, logic shape and test strategy are written (T24a–f, T36–T40)."
 
-If the repo already has a standards doc (Repo A `docs/agents/coding-standards.md`), preset is **route**: `principles.md` is not created; the index gets a catalog line to the existing doc, missing items are proposed as additions to that doc (with the user's yes), and the AGENTS.md block deep-links it. Same for an existing test guide that already has a matrix.
+If the repo already has a standards doc (e.g. Repo A's coding-standards doc), preset is **route**: `principles.md` is not created; the index gets a catalog line to the existing doc, missing items are proposed as additions to that doc (with the user's yes), and the AGENTS.md block deep-links it. Same for an existing test guide that already has a matrix.
 
 Frontmatter examples:
 ```md

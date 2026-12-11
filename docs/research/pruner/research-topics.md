@@ -4,7 +4,7 @@ Input: `decisions.md` (binding), `research-inner.md`, `research-github.md`. `res
 
 ## 0. Reading this document
 
-- **Preset layout** (user decision, §5): root `ARCHITECTURE.md` = small overview (primer, style line, diagram, boundaries table, routing). `docs/architecture/index.md` = catalog of every topic and boundary page, one "link: summary, read when" line each. Topics tiered `R` below that aren't overview content (quality goals, constraints, rules, placement, cross-cutting, testing, review, deviations) land on **topic pages** listed in the index and keep a one-line gist or a routing row in ARCHITECTURE.md. §5 has the exact topic → file map; it overrides the per-topic tier where they differ.
+- **Preset layout** (decided, §5): root `ARCHITECTURE.md` = small overview (primer, style line, diagram, boundaries table, routing). `docs/architecture/index.md` = catalog of every topic and boundary page, one "link: summary, read when" line each. Topics tiered `R` below that aren't overview content (quality goals, constraints, rules, placement, cross-cutting, testing, review, deviations) land on **topic pages** listed in the index and keep a one-line gist or a routing row in ARCHITECTURE.md. §5 has the exact topic → file map; it overrides the per-topic tier where they differ.
 - **Every page** carries agent frontmatter and a human role line (template in §5). Each topic's question, preset and alternatives are in §10.
 - **Tier**: `R` root (always loaded via ARCHITECTURE.md or its topic page, a few lines) · `B` boundary page (loaded on demand) · `W` workflow pointer (ARCHITECTURE.md links out; another doc owns it) · `O` optional (only when the project has it). Mixed tiers are written as `R+B` (gist in root, details on a page).
 - **Ask** lines use the form `question → how the recommendation is formed`. The skill asks one topic at a time and leads with its recommendation (the mattpocock `setup-*` and superpowers `brainstorming` pattern). It never asks anything the repo already answers.
@@ -35,7 +35,7 @@ The pillar frameworks enter as **a menu for quality goals and cross-cutting conc
 
 ## 2. Catalog overview
 
-Merged from the seed list and the candidates. "Seed" marks the user's own items.
+Merged from the seed list and the candidates. "Seed" marks items from the original seed list.
 
 | # | Topic | Tier | Seed | arc42 / source |
 |---|---|---|---|---|
@@ -243,7 +243,7 @@ Dropped or merged: "project structure" + "build and dependencies" → T7. "Known
 - **Why**: humans: the core concepts and their rules. Agents: which aggregate guards which invariant; where the state lives.
 - **Tier**: B (inside the boundary page, or `<boundary>-model.md` if large).
 - **Detect**: entities/aggregates/value objects, enums of states, state machines, validation in constructors.
-- **Ask**: 1) "Rich or anemic model?" → match the code's dominant habit; the user's preference wins (pep DDD skills prefer anemic). 2) "Which state transitions matter?" → detected status enums.
+- **Ask**: 1) "Rich or anemic model?" → match the code's dominant habit; the user's preference wins (the existing DDD skill packs prefer anemic). 2) "Which state transitions matter?" → detected status enums.
 - **Write**: `Concept | Kind | Guards`; optional state diagram.
   ```md
   | Order | aggregate root | total ≥ 0; lines only while Draft |
@@ -465,14 +465,14 @@ Root shape (≤10 lines):
 
 ### T30–T34 Workflow pointers
 
-Recommendation for the open write-vs-route decision, updated for the opinionated presets: **route first, write only short stubs.** If an owner doc exists, the skill links it (routing row + catalog line) and writes nothing. If none exists, the preset writes a ≤30-line page in `docs/workflow/` for the topics the user named as presets (labels, post-mortem feedback, commit/PR, research, review process), each with frontmatter and the architecture hook it needs (boundary labels = boundary IDs; post-mortem outcomes → AD-n/DV-n/ADR). Alternative "route only" lists missing owners under "Not yet documented". T24 matrix and T28 checks are always written (they derive from the architecture). Reason for keeping stubs short: the Repo B lesson (workflow docs bloated AGENTS.md and grew to ~1000 lines) and one owner per fact.
+Recommendation for the open write-vs-route decision, updated for the opinionated presets: **route first, write only short stubs.** If an owner doc exists, the skill links it (routing row + catalog line) and writes nothing. If none exists, the preset writes a ≤30-line page in `docs/workflow/` for the preset workflow topics (labels, post-mortem feedback, commit/PR, research, review process), each with frontmatter and the architecture hook it needs (boundary labels = boundary IDs; post-mortem outcomes → AD-n/DV-n/ADR). Alternative "route only" lists missing owners under "Not yet documented". T24 matrix and T28 checks are always written (they derive from the architecture). Reason for keeping stubs short: the Repo B lesson (workflow docs bloated AGENTS.md and grew to ~1000 lines) and one owner per fact.
 
 | # | Topic | Why (humans / agents) | Detect | Ask (→ recommendation) | Root line | Drift | Greenfield | Budget |
 |---|---|---|---|---|---|---|---|---|
 | T30 | Commit and push | Readable history / commit grammar, branch names, what not to push | `commitlint.config.*`, `.gitmessage`, husky/lefthook hooks, `git log` subject patterns, branch names | "Which doc owns commit rules?" → existing doc; else report missing, offer nothing | `Commits and branches: see <doc>` | pointer target gone | list as not yet documented | 1 line |
 | T31 | PRs, tracker and labels (PR/Jira/kanban) | Traceable work / PR shape, ticket keys, which labels mean what | `.github/pull_request_template.md`, `.github/labels.yml`, label names via `gh label list`, Jira keys in commit subjects, `docs/agents/issue-tracker.md`, triage label docs | "Which doc owns PR and label rules?" → existing; mention a boundary label per boundary ID only if labels already follow areas | `PRs and labels: see <doc>` | labels referencing removed boundaries | same | 1–2 lines |
 | T32 | Post-mortem / retro | Learning sticks / an incident becomes a rule, check or ADR, not a story | `docs/postmortems`, `docs/incidents`, retro skills, fix commits that also touched docs | "Where do post-mortems go?" → existing folder; architecture-relevant outcomes land as AD-n, DV-n or ADR | `Incident outcomes become an AD rule, DV entry or ADR; reports live in <doc>` | post-mortem actions with no matching AD/ADR | one line, no folder | 1 line |
-| T33 | Research and spikes | Findings aren't lost / research notes are temporary; durable facts graduate | `docs/research`, `.claude/handoff`, spike branches | "Where do research notes go and when are they deleted?" → existing; rule: graduate into ADR, boundary page or code comment, then delete (user's own rule, research-inner §2) | `Research notes are temporary: see <doc>` | stale research docs older than their merged ticket | same | 1 line |
+| T33 | Research and spikes | Findings aren't lost / research notes are temporary; durable facts graduate | `docs/research`, `.claude/handoff`, spike branches | "Where do research notes go and when are they deleted?" → existing; rule: graduate into ADR, boundary page or code comment, then delete (existing rule, research-inner §2) | `Research notes are temporary: see <doc>` | stale research docs older than their merged ticket | same | 1 line |
 | T34 | Dev setup and onboarding | First build works / how to build and run | README quick start, `CONTRIBUTING.md`, `Makefile`/`justfile`/`Taskfile`, devcontainer | none; link the existing doc | `Setup: README#quick-start` | link broken | link README | 1 line |
 
 ### T35 Docs maintenance and drift
@@ -510,7 +510,7 @@ Rules: style before boundaries (the style names the rings); boundaries before ru
 
 ## 5. Output file layout
 
-Preset (user decision): `ARCHITECTURE.md` = overview; `docs/architecture/index.md` = catalog; topic and boundary pages beside it. Configurable: the T0 doc home can move `docs/architecture/` (e.g. into an existing mkdocs tree, where the index doubles as the nav section page) or co-locate boundary pages as `<boundary-path>/ARCHITECTURE.md` or the repo's existing `development.md`.
+Preset (decided): `ARCHITECTURE.md` = overview; `docs/architecture/index.md` = catalog; topic and boundary pages beside it. Configurable: the T0 doc home can move `docs/architecture/` (e.g. into an existing mkdocs tree, where the index doubles as the nav section page) or co-locate boundary pages as `<boundary-path>/ARCHITECTURE.md` or the repo's existing `development.md`.
 
 ```text
 ARCHITECTURE.md                      overview: primer, style, diagram, boundaries, routing      ≤80 (cap 120)
@@ -603,7 +603,7 @@ Styles combine on four axes; the skill writes one sentence naming the combinatio
 - Typical deviation: application referencing persistence directly (Repo B DV).
 - Test focus: domain pure unit; use cases with fake ports; adapters integration-tested against the real thing; few end-to-end tests through the outer ring.
 - Review: inward-only edges; one use case per user intent; no framework attributes in the domain; DTO mapping at the adapter edge.
-- Activation sentence: "This project uses Clean Architecture." (matches pep `*-clean-architecture` guards).
+- Activation sentence: "This project uses Clean Architecture." (matches the language skill packs' `*-clean-architecture` guards).
 
 ### Hexagonal (ports and adapters)
 - Source: https://alistair.cockburn.us/hexagonal-architecture/
@@ -622,7 +622,7 @@ Styles combine on four axes; the skill writes one sentence naming the combinatio
 - Invariants: aggregates guard their own rules; no shared mutable model across contexts; terms in code match the glossary.
 - Test focus: aggregate behaviour unit tests (given/when/then on state and events); context integration via contract tests.
 - Review: new term not in the glossary; references to another aggregate by object; repositories for non-roots; leaked context model.
-- Ask: rich vs anemic model (user preference wins; pep DDD skills prefer anemic).
+- Ask: rich vs anemic model (user preference wins; the existing DDD skill packs prefer anemic).
 - Activation sentence: "…with Domain-Driven Design (DDD)."
 
 ### Modular monolith
@@ -733,7 +733,7 @@ Asked through the host's structured question tool (Claude `AskUserQuestion`: 2�
 | T8 | Confirm the "if you add X, put it in Y" table? | Style kit rows mapped to observed folders and suffixes | Placement only, no naming column (naming already linted) · Add rows for frequent tasks |
 | T9 | Start or link a glossary? | Link existing; else seed `GLOSSARY.md` when DDD is on | Glossary section on boundary pages (few terms) · No glossary |
 | T10 | Are these the bounded contexts and their relationships? | 1:1 with boundaries, relationships read from code | Fewer, larger contexts (unclear domain) · Skip context map (single context) |
-| T11 | Rich or anemic domain model? | Match the code's dominant habit | Rich aggregates guarding invariants · Anemic entities + services (pep DDD default) |
+| T11 | Rich or anemic domain model? | Match the code's dominant habit | Rich aggregates guarding invariants · Anemic entities + services (default of the existing DDD skill packs) |
 | T12 | Which notation for diagrams and models? | Mermaid; C4 context/container in overview, component on pages | PlantUML (already used) · Plain text ladders (no renderer, agent-first) · Structurizr DSL link (workspace.dsl exists) |
 | T12b | Do specs map to boundaries? | Map existing spec folders (OpenSpec/spec-kit/Kiro) to boundary IDs | No spec tool: skip · Start `specs/<boundary>/` (user plans spec-driven work) |
 | T13 | Which runtime flows should be drawn? | Top 1–3 risky or hot entry points as sequence diagrams | Text chains only (simple flows) · None yet |

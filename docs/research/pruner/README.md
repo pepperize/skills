@@ -1,11 +1,11 @@
 # pruner: research synthesis and proposed flow
 
-Status: research done, flow proposed, not yet charted in wayfinder. Renamed from `setup-architecture` to `pruner` (2026-12-11); now a continuously run flow skill, see `proposals/pruner/fit.md`. Detail lives in the files next to this one:
+Status: research done, flow proposed, not yet charted in wayfinder. Formerly `setup-architecture`; now a continuously run flow skill, see `proposals/pruner/fit.md`. Detail lives in the files next to this one:
 
 | File | Holds |
 |---|---|
-| `decisions.md` | User decisions so far (binding) |
-| `research-inner.md` | Prior art from two in-house repos (Repo A, Repo B), agent chats, pep skill-repo conventions |
+| `decisions.md` | Decisions so far (binding) |
+| `research-inner.md` | Prior art from two in-house repos (Repo A, Repo B), lessons from agent use, skill-repo conventions |
 | `research-github.md` | Prior art: matklad/rust-analyzer, skill collections, agent-built repos, spec-driven tools |
 | `research-web.md` | Vendor guidance, practitioner findings, the ICLR 2026 study on context files |
 | `research-frameworks.md` | ISO 42010, ATAM (+ light variants), TOGAF: keep vs drop |
@@ -13,13 +13,61 @@ Status: research done, flow proposed, not yet charted in wayfinder. Renamed from
 | `research-testing-principles.md` | Testing strategy T24a–f, principles and code style T36–T40 |
 | `research-gaps.md` | Blind gap analysis: agent contract, change over time, project types, process gaps |
 
-## What the skill is
+## Goal
 
-An opinionated, language-agnostic meta skill for thin, focused context engineering. It assembles and tailors an architecture (style, boundaries, rules, testing, principles) into the project's own markdown docs, for a new or an existing project, and re-runs to fine-tune them. Markdown only, no tooling installed, no dependency on other skills. Every choice is a question with the user's preset as the recommended option.
+Read this first. Every research file, ticket, brief and review is judged against it. Binding version: `decisions.md` §Purpose.
 
-Its result is a **discovery that sets a baseline and freezes topics**: rules, locations and flows. Agents get pointed to the right page and folder instead of scanning the codebase, which makes their work cheaper. It covers the top level and the important flows, not everything.
+pruner is an opinionated, language- and harness-agnostic meta skill. It discovers, establishes and continuously improves a project's tailored SDLC architecture, written into the project as three coordinated outputs:
 
-The frozen baseline is also the yardstick for a **distributed review loop**. Any reviewer, human or one of many parallel review agents, checks a new change against it (AD-n rules, placement table, boundary pages, P-n principles) and returns a structural-fit verdict without re-deriving the architecture. The structural-fit checklist is a core output.
+| Output | What it is | Used when |
+|---|---|---|
+| Baseline | Thin, frozen: architecture, engineering principles, quality gates, working agreements, SDLC flows. Defines how the project works | Every change and every review cites it |
+| `/deliver` | Tailored flow skill for ticket-driven work | A ticket is picked up |
+| `/unticketed` | Tailored flow skill for ad-hoc work | Work without a ticket; stops with "needs a ticket" when it grows |
+
+The baseline defines how the project works; the two skills operationalize it. Structural-fit review and continuous feedback (structural delta → fine-tune) keep all three aligned as the project evolves.
+
+**Objective:** reduce the total cost of change over the software's lifetime (refining, building, reviewing, fixing, re-fixing, extending), while maintaining architectural integrity, delivery quality and efficient collaboration between humans and agents. Those three are constraints, not trade-offs: a line or step that cuts cost by weakening one of them is rejected.
+
+**Means, not ends:** context engineering (thin pages, routing, `read_when`) is how the baseline cuts exploration cost; structural-fit review is how integrity holds; fine-tune is how the three outputs stay aligned. None of them is the goal on its own.
+
+**Not the goal:** docs for their own sake, onboarding material, a one-off setup, enforcement tooling, a complete architecture description. pruner covers the top level and the important flows, not everything.
+
+### How we know it works
+
+Every claim about the goal stays a hypothesis until one of these measures reads it. Sources: research-cost §1.3–1.4 (DORA rework, review load), Gloaguen (steps, tokens), review-notes §5 (verdict precision).
+
+| Objective | Measure | Read from |
+|---|---|---|
+| Cost of change | Exploration steps and doc tokens per task; review rounds and fix tries per change; human minutes per change | Evals with and without the baseline; hand-off files |
+| Architectural integrity | Structural-fit verdict precision on labelled diffs; drift items per fine-tune; DV-n past their end date | Evals; fine-tune drift table |
+| Delivery quality | Checks green before review; fix-of-fix commits and reverts; escaped defects named in post-mortems | `git log`, `Structural-delta:` trailers, post-mortems |
+| Collaboration | Resume in another harness or by another person from files alone; questions re-asked; sections confirmed vs bulk-accepted | Evals; saved answers file |
+
+### Research charter
+
+Each research file, ticket and brief answers four questions. A finding that answers none goes to the fog list, not into the skill.
+
+1. **Output:** which one does it serve: baseline, `/deliver`, `/unticketed`, or the feedback loop that keeps them aligned?
+2. **Cost:** which cost of change does it lower, and when: before the change (refine, place), during (build, check, review) or after (fix, extend, fine-tune)?
+3. **Constraint:** does it keep integrity, quality and collaboration, or trade one away?
+4. **Falsifier:** what result would show it doesn't work, and which measure above reads it? Does it hold across languages and harnesses, or is it conditional?
+
+### Research coverage per output
+
+| Output | Research | Thin or missing |
+|---|---|---|
+| Baseline | `research-topics`, `research-testing-principles`, `research-frameworks`, `research-quality-gates`, `research-security`, `research-glossary`, `research-sociotech`, `research-ops`, `research-noise`, `topic-groups` | Over-built: 41 topics before one prototype (review-notes §3) |
+| `/deliver` | `research-flows`, `research-orchestration`, `research-harness-grok-antigravity`, `research-agile`, `research-sdlc`, `research-inner` (Repo A) | Cross-harness resume unverified (orchestration §8) |
+| `/unticketed` | `research-flows` §1, §5.2; `research-orchestration` §5 | When ad-hoc work must become a ticket: one rule, no evidence; no eval case besides "stops with needs a ticket" |
+| Feedback loop | `research-frontier` (review), `claims-ledger` §Review loop, `research-quality-gates` (review recipe), `research-noise` (pruning), `research-cost` | Re-tailoring `/deliver` and `/unticketed` when the baseline changes: no research, no ticket. Baseline self-edit guard: none (review-notes §4) |
+| Objective | `research-cost`, `research-web`, `research-github`, `research-gaps` | No measure of the baseline itself: no fixture repos, run counts or rework metric (research-cost §1.5, review-notes §4) |
+
+Next research, in order: the alignment loop (baseline change → which flow lines change, who re-tailors, how a fine-tune detects a stale flow); the eval design for the measures above; the `/unticketed` → ticket threshold.
+
+### Shape
+
+Markdown only, no tooling installed, no dependency on other skills. Every choice is a question with a preset as the recommended option. The baseline is the yardstick for a distributed review loop: any reviewer, human or one of many parallel agents, checks a change against it (AD-n, placement table, boundary pages, P-n) and returns a structural-fit verdict without re-deriving the architecture.
 
 ## What the studies say works (Gloaguen et al. ICLR 2026, Lulla et al. 2026)
 
@@ -104,7 +152,7 @@ Inputs: existing docs, the code, the last `review-log.md` entry, post-mortems an
 - **Verify loop:** reader test or mechanical check fails → back to that topic.
 - **Outer loop:** re-run fine-tune after structural PRs, ADRs or post-mortems. A post-mortem's structural fix becomes an ADR, a newly found trap a line on the boundary page.
 
-## Skill packaging (pep conventions)
+## Skill packaging (skill-repo conventions)
 
 ```text
 pruner/
@@ -136,6 +184,26 @@ Tracked in [`map-draft.md`](map-draft.md), the source of truth: one ticket per o
 | `research-quality-gates.md` | Quality-gates table (check, command, CI job, lane, ratchet), command contract per flow step, vertical-flow review recipe |
 | `research-frontier.md` | Frontier-lab and vendor guidance on context, routing, multi-agent review and fine-tune |
 | `research-security.md` | Secure-coding defaults: SQL/ORM escape hatches, ingress validation at the border, crypto choices, bounded queries; T19a core when edge or datastore; claims SEC-1–SEC-14 |
+| `research-flows.md` | Flow pool and cross-harness flow skills |
+| `research-orchestration.md` | Orchestrator model: who owns a running flow, HITL vs AFK phases |
+| `research-ops.md` | Operations contract: monitoring, rollback, post-mortem |
+| `research-glossary.md` | Two pages: domain GLOSSARY.md + engineering `docs/architecture/terms.md`; core 12 terms; a "change type honest" review check; claims G-1–G-6 |
+| `research-cost.md` | Cost of change; a 25-topic Pareto core set for the first run (about 8–10 question rounds); caps: 3 fix tries per check, 2 review rounds; claims CC-1–CC-8 |
+| `research-sociotech.md` | Conway and ownership: owner column per boundary, agents never owners, read-only divergence report D1–D6, tiers by team size; claims S-1–S-13 |
+| `research-harness-grok-antigravity.md` | Grok Build (renamed Cursor) and Antigravity rows for the capability matrix. Grok's Agents Window cleanup deletes `git worktree add` worktrees, a risk for hand-off files; Antigravity reads `.agents/skills` but has no manual-only flag; only `.agents/handoff/` may be git-ignored |
+
+## Consolidation and review
+
+| File | Holds |
+|---|---|
+| `map-draft.md` | Wayfinder map draft, 45 tickets, wiring checked (no dangling titles, no cycles, frontier matches) |
+| `claims-ledger.md` | 119 claims with unique IDs (C-1–C-78, G-1–6, CC-1–8, S-1–13), critics, admission gate, demotions, eval hooks, ID history |
+| `topic-groups.md` | 10 topic groups, phase matrix, question order, layout |
+| `review-notes.md` | Independent review of the research: purpose, v1 cut, gaps, map shape, open questions. Its cuts and merges are not applied |
+| `proposals/` | External proposals kept as received, each with a `fit.md`: sdlc-architect, pruner (open questions in `pruner/fit.md` §7, `pruner/challenge.md`) |
+| `briefs/validate-open.md` | Self-contained prompt for other agents to challenge the design |
+
+Open conflicts: seven near-duplicate claim pairs remain as "Open conflict: …" lines for their tickets to settle (CC-6/C-70, C-50/C-18, S-7/C-36, C-73/C-76/C-59, C-68/C-45, CC-7/C-43, G-1/C-1). Settled conflicts are in `decisions.md`; their tickets say "Decided".
 
 ## Prior art: taken over and still to adopt
 

@@ -1,9 +1,9 @@
 # Research: web sources for the `pruner` skill
 
 Scope: authoritative frameworks, agent-vendor guidance, practitioner reality (2025-2026), workflows and spec-driven modelling. Every finding is judged by what it means for the skill's flow, questions and templates.
-Date of research: 2026-12-11. Items marked **[bg]** are from background knowledge and were not re-fetched in this session; everything else was read from the cited URL (some via search summaries, marked **[summary]**).
+Date of research: 2026-12-11. Items marked **[bg]** are from background knowledge and were not re-fetched; everything else was read from the cited URL (some via search summaries, marked **[summary]**).
 
-Design constraints from the user (applied throughout):
+Design constraints (applied throughout):
 - The skill is the assembler and customizer. It writes a tailored style description (clean, hexagonal, DDD, layered...) straight into the repo's ARCHITECTURE.md. It does not copy, ship or depend on other style skills.
 - Output is markdown only, readable by humans, built for agent context management. No dependency-checker setup, no CI, no generators. Fitness functions and arch-test tools appear at most as a link when the repo already has them.
 
@@ -132,7 +132,7 @@ Design constraints from the user (applied throughout):
 - Architecture drift: agents optimise for the task in front of them; soft prose is ignored, hard constraints hold; legacy needs a baseline (ArchUnit FreezingArchRule). [summary] https://virtuslab.github.io/visdom-testing/reference/layers/architecture-testing/ , https://dev.to/vibecodiq/architecture-drift-in-ai-generated-codebases-how-clean-layers-dissolve-one-prompt-at-a-time-58ih
 - HN split on the ETH study: one camp says the value is in unmeasured dimensions (domain knowledge, mature closed-source repos). https://dev.to/umesh_malik/agentsmd-files-dont-work-the-way-you-think-a-138-repo-study-proves-it-2k1g
 
-### 3.7 Fitness functions / architecture tests (link-only per user constraint)
+### 3.7 Fitness functions / architecture tests (link-only per constraint)
 - ArchUnit / ArchUnitNET / NetArchTest (.NET), import-linter (Python), dependency-cruiser / eslint-plugin-boundaries (JS/TS), go-cleanarch. These turn "X must not depend on Y" into failing tests. [summary] Sources above.
 - Skill use: detect if the repo already has one and link it next to the rule ("enforced by `ArchitectureTests.cs`"). Never set one up. Phrase each dependency rule so it *could* be one (source, forbidden target, exception).
 
@@ -160,7 +160,7 @@ Design constraints from the user (applied throughout):
 - Skill impact: Init: route "post-mortems: `docs/postmortems/`, template link" and state the feedback rule in one line ("structural fix -> ADR; trap -> boundary doc"). Fine-tune: scan post-mortems newer than the last audit for actions that never reached an ADR or boundary doc.
 
 ### 4.3 Label taxonomies for agent-driven kanban
-- Common minimal state vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix` (Repo A's `docs/agents/triage-labels.md` already uses a five-role set). Labels as workflow state ("LabelOps"); state labels map to board columns; periodic audits to fight label sprawl; real write boundary = permissions, not labels. https://github.github.com/gh-aw/patterns/label-ops/ , https://github.github.com/gh-aw/gallery/ai-issue-triage/ , https://bradygaster.github.io/squad/docs/concepts/github-workflow
+- Common minimal state vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix` (Repo A's triage-labels doc already uses a five-role set). Labels as workflow state ("LabelOps"); state labels map to board columns; periodic audits to fight label sprawl; real write boundary = permissions, not labels. https://github.github.com/gh-aw/patterns/label-ops/ , https://github.github.com/gh-aw/gallery/ai-issue-triage/ , https://bradygaster.github.io/squad/docs/concepts/github-workflow
 - Useful second axis for this skill: an `area:<boundary>` label per boundary in the ARCHITECTURE.md table, so an issue's label routes the agent to the right boundary doc.
 - Skill impact: Init: propose state labels + `area:` labels derived from the boundary table; write to the workflow doc. Fine-tune: check `area:` labels still match the table.
 

@@ -1,9 +1,10 @@
-# Follower notes: own pass on pruner
+# Review notes: independent pass on pruner
 
-Follower session, 2026-12-11. Read: HANDOVER, decisions, README, map-draft, claims-ledger §Admission/§Demotions; two read-only reviewers skimmed every `research-*.md` and topic-groups.
+2026-12-11. Read: decisions, README, map-draft, claims-ledger §Admission/§Demotions; two read-only reviewers skimmed every `research-*.md` and topic-groups. Cuts and merges proposed here are not applied; the map was consolidated first, before any prototype.
 
 ## 1. Purpose, who benefits first
-A one-time interview that writes the few non-inferable facts (where things go, what may depend on what, which command proves it) as stable IDs, so a change can be judged against them cheaply. **The reviewer benefits first**: AD-n + placement + "Checked by" give a checkable verdict without the unproven routing hypothesis. Agent second: routing is untested (decisions.md study lessons; C-7, C-19 "untested" yet core). Human third, as confirmer; onboarding is a side effect. Disagree with README §"What the skill is", which sells agent cost savings first: the only pro-efficiency number is Lulla, read from a summary (research-web §3.1).
+A one-time interview that writes the few non-inferable facts (where things go, what may depend on what, which command proves it) as stable IDs, so a change can be judged against them cheaply. **The reviewer benefits first**: AD-n + placement + "Checked by" give a checkable verdict without the unproven routing hypothesis. Agent second: routing is untested (decisions.md study lessons; C-7, C-19 "untested" yet core). Human third, as confirmer; onboarding is a side effect. Differs from README §"What the skill is", which sells agent cost savings first: the only pro-efficiency number is Lulla, read from a summary (research-web §3.1).
+**Settled since:** the goal is the total cost of change across three outputs (baseline, `/deliver`, `/unticketed`), with no reader ranked first (decisions.md §Purpose, README §Goal).
 
 ## 2. v1 next week: keep (~20%)
 1. AGENTS.md marked block: exact `dev/test/review` commands, guardrails, ≤5 routing rows; CLAUDE.md symlink (C-2, C-3, C-18, C-22).
@@ -25,7 +26,7 @@ A one-time interview that writes the few non-inferable facts (where things go, w
 - **No ticket for the inner-researcher brief**, though decisions.md starts the skill with it (map §Not yet specified).
 - **Migration:** moving rules out of a fat CLAUDE.md/AGENTS.md or an existing `docs/agents/*` flow set (Repo A itself); C-31 "link, never rewrite" doesn't cover it.
 - **Bulk-accepted presets** reproduce the generated file Gloaguen penalises; nothing detects it.
-- **Evals:** no fixture repos, run counts or variance, step/token harness (pep = promptfoo + codex-sdk, inner §3), or correctness metric.
+- **Evals:** no fixture repos, run counts or variance, step/token harness (skill repo = promptfoo + codex-sdk, inner §3), or correctness metric.
 - **Re-run:** a check that cited paths, IDs and commands still resolve; dangling anchors at `depth: off`; flow-skill upkeep has no ticket (topic-groups §6).
 - **Harness gaps:** a Windows/no-symlink default; Grok/Cursor cleanup deletes flow worktrees holding ignored hand-offs (grok §1.2, §5).
 
@@ -49,12 +50,12 @@ Extra worth having: one fresh read-only reviewer. The b′ split waits until Cod
 
 ## 7. Map shape
 Destination "spec with no decision left open" (map §Destination) is waterfall: "SKILL.md and references split" waits on 19 tickets. Cut to about 12 tickets:
-- **First:** a prototype ticket. Hand-write the v1 baseline for Repo A + pep/skills, then run with/without evals + a tool-switch resume.
+- **First:** a prototype ticket. Hand-write the v1 baseline for Repo A + this repo, then run with/without evals + a tool-switch resume.
 - **Merge:** Entry file + Owned pages + File layout · Thin loaders + AGENTS block · Review contract + Fan-out + Where checks live + Verdict record · Rule escalation + Page pruning → Fine-tune · DoD/DoR + Ladder · Harness matrix + Variants + Packaging · Depth dial + Flow loading profiles · Evidence gate → Core topics.
 - **Drop:** Style-kit depth (mapping only).
 - **Add:** inner-researcher brief · adopting existing flow docs / a fat CLAUDE.md · baseline self-edit guard.
 
-## 8. Questions for you
-1. Prototype first (hand-written baseline + eval) before more map work? 2. Flow pool as a sibling package, pruner only proposing it?
-3. "One topic per round" literal, or ≤4 low-stakes topics batched per call? 4. Did −16–21% / uv 1.6x come from your own reading of the paper?
+## 8. Open questions
+1. Prototype (hand-written baseline + eval) before more map work? (The map was consolidated first.) 2. Flow pool as a sibling package, pruner only proposing it? (Decided: three skills, pruner deploys `deliver` and `unticketed`; decisions.md.)
+3. ~~"One topic per round" literal?~~ Decided: ≤4 low-stakes topics batched per call (decisions.md). 4. Source of −16–21% / uv 1.6x unverified: check the paper (`briefs/validate-open.md` Q1).
 5. One reviewer by default, parallel fan-out opt-in? 6. ARCHITECTURE.md + index primer human-only (out of agent routing)?

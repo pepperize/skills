@@ -4,18 +4,18 @@ Draft of a wayfinder map (`wayfinder:map`). Nothing filed yet: no issues, branch
 
 ## Destination
 
-A spec for the `pruner` skill in pepperize/skills, precise enough to write SKILL.md, references, templates and evals with no decision left open. The skill is a thin context-engineering meta skill: it writes a frozen baseline (rules, locations, flows, quality gates) that routes agents instead of letting them scan, a structural-fit checklist that any reviewing agent checks a change against, and the working agreements the baseline feeds (DoR, DoD, autonomy ladder), recorded, never configured. The baseline also records the operational contract of deployed boundaries, a glossary (domain terms and preset engineering terms) and boundary ownership, linked, never configured. With it come project-local flow skills (e.g. `/deliver`, `/unticketed`) proposed from a common pool, each phase loading only its flow profile, in a harness and an unharnessed variant that work across Claude Code, Codex, Cursor, OpenCode and the tools sharing their conventions (Grok Build, Antigravity); the flow skills are a pepperize/skills deliverable too.
+A spec for the `pruner` skill in this repo, precise enough to write SKILL.md, references, templates and evals with no decision left open. Goal and objective: README §Goal (binding: decisions.md §Purpose); every ticket answers its research charter. The skill is a language- and harness-agnostic meta skill that discovers, establishes and continuously improves a project's SDLC architecture, to reduce the total cost of change while keeping integrity, quality and human–agent collaboration. It writes a frozen baseline (rules, locations, flows, quality gates) that routes agents instead of letting them scan, a structural-fit checklist that any reviewing agent checks a change against, and the working agreements the baseline feeds (DoR, DoD, autonomy ladder), recorded, never configured. The baseline also records the operational contract of deployed boundaries, a glossary (domain terms and preset engineering terms) and boundary ownership, linked, never configured. With it come project-local flow skills (e.g. `/deliver`, `/unticketed`) proposed from a common pool, each phase loading only its flow profile, in a harness and an unharnessed variant that work across Claude Code, Codex, Cursor, OpenCode and the tools sharing their conventions (Grok Build, Antigravity); the flow skills are a deliverable of this repo too.
 
 ## Notes
 
 - Domain: agent context engineering, architecture docs (arc42, C4, ADR, 42010, ATAM-light), agile working agreements, operations (SRE, incident practice), socio-technical fit, skill packaging. Sources: the research files next to this map (`README.md`, `research-*.md`, `topic-groups.md`); `decisions.md` is binding.
 - `claims-ledger.md` holds the starting verdict per element (core preset / preset / opt-in / reject) and the admission gate every written line passes. Claim IDs are unique (C-1–C-78, G-1–G-6, CC-1–CC-8, S-1–S-13, SEC-1–SEC-14). Where a ticket's Context names a claim, its verdict is the default answer to confirm.
-- Skills per session: `grilling` + `domain-modeling` for HITL tickets, `prototype` for prototype tickets, `research` for research tickets, `writing-for-agents` whenever template or SKILL.md wording is drafted.
-- Flow-skill tickets lean on `research-flows.md`, `research-orchestration.md`, `research-harness-grok-antigravity.md` and on Repo A's `docs/agents/orchestration.md` and `steps/*.md` as prior art.
+- Skills per ticket: `grilling` + `domain-modeling` for HITL tickets, `prototype` for prototype tickets, `research` for research tickets, `writing-for-agents` whenever template or SKILL.md wording is drafted.
+- Flow-skill tickets lean on `research-flows.md`, `research-orchestration.md`, `research-harness-grok-antigravity.md` and on Repo A's orchestration doc and step briefs as prior art.
 - "Open conflict:" lines in a Question name research files that disagree; the ticket settles them, the map doesn't.
 - Research notes and drafts for this map live in `docs/research/pruner/`; wayfinder research tickets add their findings there instead of on throwaway branches.
 - Plan, don't do: tickets produce decisions, not SKILL.md text. Writing the skill starts after the map clears.
-- Standing preferences: markdown output only; the user confirms every section; terse; one fact one owner; budgets per file; follow pep csharp-skills conventions (`name` + `description` frontmatter with "Use when… / Do not use…", SKILL.md ≤500 lines, `agents/openai.yaml`, promptfoo cases under `evals/cases/`, unittest repo tests). Refer to tickets by title.
+- Standing conventions: markdown output only; the user confirms every section; terse; one fact one owner; budgets per file; follow the csharp-skills conventions of the language skill packs (`name` + `description` frontmatter with "Use when… / Do not use…", SKILL.md ≤500 lines, `agents/openai.yaml`, promptfoo cases under `evals/cases/`, unittest repo tests). Refer to tickets by title.
 - Evidence rule from the studies (Gloaguen ICLR 2026, Lulla 2026): write only what code and README don't say; routing pointers are an untested hypothesis, so evals measure it. Cost is total cost of change over the lifetime (decisions.md), so evals also measure rework.
 
 ## Decisions so far
@@ -35,7 +35,7 @@ Settled before charting, all from `decisions.md` (no tickets):
 - decisions.md: inner research subagent on the project runs first, outer research on style and practice second, then question rounds.
 - decisions.md: testing strategy is a full topic (shape, school, style, speed tiers, per-boundary matrix).
 - decisions.md: engineering principles and code style are in scope with overridable presets.
-- decisions.md: purpose is a frozen baseline that points agents to the right place; covers top level and important flows only.
+- decisions.md: goal is to discover, establish and keep improving a project's SDLC architecture as three aligned outputs (baseline, `/deliver`, `/unticketed`), to reduce the total cost of change while keeping integrity, quality and human–agent collaboration; covers top level and important flows only.
 - decisions.md: the baseline is the yardstick for a distributed review loop; the structural-fit checklist is a core output.
 - decisions.md: study lessons adopted: no overviews or listings, exact commands, testing out of always-loaded files, human-confirmed over generated, measure exploration steps and tokens.
 - decisions.md: research folders are temporary, one per topic under `docs/research/<topic>/`; content moves into the skill, an ADR or a topic page, then the folder goes.
@@ -45,11 +45,11 @@ Settled before charting, all from `decisions.md` (no tickets):
 - decisions.md: any agent can review along the vertical flow of a change (entry point → layers → data), diff-focused, against the baseline and the static checks.
 - decisions.md: the skill also ships project-local flow skills (`/deliver`: worktree → research → refine → plan → implement → check → review → verify → deliver; `/unticketed` for ad-hoc work); they start fast and each phase loads only its flow profile.
 - decisions.md: flows are proposed from a common pool, each in a harness variant (subagents, worktrees, hooks, question tools) and an unharnessed variant (plain markdown steps), across Claude Code, Codex, Cursor and OpenCode, including switching harness on one repo.
-- decisions.md: the flow skills are a pepperize/skills deliverable, not only generated project docs; prior art Repo A orchestration.md and steps/*.md.
+- decisions.md: the flow skills are a deliverable of this repo, not only generated project docs; prior art Repo A orchestration.md and steps/*.md.
 
 ## Tickets
 
-Frontier (unblocked), in order: Core and conditional topics per project type · Entry file and page catalog home · Owned pages or marked blocks · One rule list or P-n beside AD-n · Style-kit depth · Harness capability matrix · Measuring exploration cost in pep evals · Agent access to production signals.
+Frontier (unblocked), in order: Core and conditional topics per project type · Entry file and page catalog home · Owned pages or marked blocks · One rule list or P-n beside AD-n · Style-kit depth · Harness capability matrix · Measuring exploration cost in skill evals · Agent access to production signals.
 
 The research tickets are AFK and can run in parallel with the HITL ones. Blocked tickets follow in wiring order.
 
@@ -115,14 +115,14 @@ For Claude Code, Codex, Cursor and Grok Build (Agents Window and TUI as separate
 Context: research-topics §10 header (AskUserQuestion limits); research-web §2.2; research-github §2 (mattpocock `setup-*`, superpowers brainstorming patterns); research-frontier "Routing"; research-flows.md §2.2, §3.2, §8 ("Codex structured question equivalent" folds in here); research-harness-grok-antigravity.md §1–§3, §7; research-orchestration §7 (resume by ID per tool).
 Blocked by: none.
 
-### Measuring exploration cost in pep evals
+### Measuring exploration cost in skill evals
 `wayfinder:research`
 
 ## Question
 
-Can the pep promptfoo setup (`openai:codex-sdk`, read-only sandbox) and a Claude provider report tool-call counts, files read, doc tokens per flow, pages read outside a flow profile (leak rate), rework (fix-loop count, review rounds, post-merge edits to the same files) and, for phase-split runs, cache read and write tokens and orchestrator context size per case, so an eval can compare the same task with and without the baseline docs on a fixture repo?
+Can the language skill packs' promptfoo setup (`openai:codex-sdk`, read-only sandbox) and a Claude provider report tool-call counts, files read, doc tokens per flow, pages read outside a flow profile (leak rate), rework (fix-loop count, review rounds, post-merge edits to the same files) and, for phase-split runs, cache read and write tokens and orchestrator context size per case, so an eval can compare the same task with and without the baseline docs on a fixture repo?
 
-Context: research-inner §3 (pep evals shape); csharp-skills `evals/README.md`, `evals/promptfooconfig.yaml`; research-web §3.1 (Gloaguen steps metric, Lulla tokens/runtime); research-noise §4 "How to measure"; research-cost §10 (rework metrics); research-orchestration §1.1, §10 (input-equivalent tokens; ≥3 runs each, Bai et al. 2026); research-security §12: fixtures E1–E8 add the metric "insecure rate" next to steps and tokens.
+Context: research-inner §3 (skill-repo evals shape); csharp-skills `evals/README.md`, `evals/promptfooconfig.yaml`; research-web §3.1 (Gloaguen steps metric, Lulla tokens/runtime); research-noise §4 "How to measure"; research-cost §10 (rework metrics); research-orchestration §1.1, §10 (input-equivalent tokens; ≥3 runs each, Bai et al. 2026); research-security §12: fixtures E1–E8 add the metric "insecure rate" next to steps and tokens.
 Blocked by: none.
 
 ### Agent access to production signals
@@ -150,7 +150,7 @@ Blocked by: Core and conditional topics per project type.
 
 ## Question
 
-For the process docs flow skills don't cover (commit/push/PR conventions, labels, specs): does the skill only link an existing owner doc (preset) or, on opt-in, write a ≤30-line `docs/workflow/<flow>.md`, and for which? Flows themselves become skills, not `docs/workflow/` pages; existing owner docs (e.g. Repo A `docs/agents/git-and-prs.md`, `issue-tracker.md`) stay what flows cite. For specs, confirm the light preset (topic brief for big topics; change brief in PR or tracker, deleted on merge, opt-in; existing SDD folder linked, opt-in).
+For the process docs flow skills don't cover (commit/push/PR conventions, labels, specs): does the skill only link an existing owner doc (preset) or, on opt-in, write a ≤30-line `docs/workflow/<flow>.md`, and for which? Flows themselves become skills, not `docs/workflow/` pages; existing owner docs (e.g. Repo A's git-and-PRs and issue-tracker docs) stay what flows cite. For specs, confirm the light preset (topic brief for big topics; change brief in PR or tracker, deleted on merge, opt-in; existing SDD folder linked, opt-in).
 
 Context: decisions.md workflow and light-spec bullets (labels settled as opt-in, see Decisions so far); claims-ledger C-25, C-27; research-noise §2 (topic and change brief), §3.10, §5; research-topics T12, T30–T34; research-gaps §4 (argues route only); research-web §4.1; research-flows §8. Research and review flows moved to "Flow pool and phase catalog"; post-mortem moved to "Incident and post-mortem flows".
 Blocked by: Core and conditional topics per project type; Flow pool and phase catalog.
@@ -316,7 +316,7 @@ Blocked by: Core and conditional topics per project type; File layout, frontmatt
 
 What goes in the marked block (style sentence with the exact activation phrases, pointer line, per-flow command lines, ≤10 "touching X → read Y" rows that point at flow profiles, review pointer, flow-skill pointer) within its line budget, which file gets it (AGENTS.md, CLAUDE.md, both from one source), when deep links beat the plain pointer, and what routes agents in Codex given its nested-file loading? Open conflict: C-50 puts four per-flow command lines in the block (claims-ledger C-50) vs the block budget of 1 pointer + ≤10 links, ≤13 lines (C-18, topic-groups §5).
 
-Context: research-topics T26, T27; research-github §3 (Codex and Claude loading semantics); research-inner §4–§5 (pep marker installer, activation phrases); decisions.md routing bullet; claims-ledger C-18 (core), C-19 (untested, evals decide), C-22, C-50; research-noise §3.8 (block = L0, nothing a page owns); research-quality-gates §12; topic-groups G10, §5.
+Context: research-topics T26, T27; research-github §3 (Codex and Claude loading semantics); research-inner §4–§5 (language-skill marker installer, activation phrases); decisions.md routing bullet; claims-ledger C-18 (core), C-19 (untested, evals decide), C-22, C-50; research-noise §3.8 (block = L0, nothing a page owns); research-quality-gates §12; topic-groups G10, §5.
 Blocked by: Entry file and page catalog home; File layout, frontmatter and stable IDs; Thin loaders per tool or one AGENTS.md block; Flow loading profiles; Command contract and quality gates; Cross-harness skill packaging and switching.
 
 ### Structural-fit review contract
@@ -328,7 +328,7 @@ Which ≤8 checks make the checklist (candidates: AD-n, placement, boundary Owns
 
 Decided (decisions.md): a judgment finding blocks only with a cited ID plus file evidence, else advisory; often-overturned judgment checks are reworded or cut on fine-tune; evals measure judgment precision on labelled diffs.
 
-Context: decisions.md distributed review bullet; README "What the skill is"; claims-ledger C-6, C-35 (core), C-37 (one-line delta preset, pre-coding fit contract opt-in), C-38 (obey-literally check opt-in), C-40 (trigger / safe counterexample / unrelated change), C-51, G-4, CC-4; research-sdlc §3 gaps 6–7; research-agile §5 (F1, F2, F7); research-quality-gates §12; research-topics T28; research-testing-principles §2.7, §6; research-inner §1 "Review guidance"; research-glossary §7–§8, §10; research-ops §16; research-sociotech §10; research-cost §10; research-security §7: security review lines fold into the AD-n and suppression checks, no new slot (SEC-10).
+Context: decisions.md distributed review bullet; README §Goal; claims-ledger C-6, C-35 (core), C-37 (one-line delta preset, pre-coding fit contract opt-in), C-38 (obey-literally check opt-in), C-40 (trigger / safe counterexample / unrelated change), C-51, G-4, CC-4; research-sdlc §3 gaps 6–7; research-agile §5 (F1, F2, F7); research-quality-gates §12; research-topics T28; research-testing-principles §2.7, §6; research-inner §1 "Review guidance"; research-glossary §7–§8, §10; research-ops §16; research-sociotech §10; research-cost §10; research-security §7: security review lines fold into the AD-n and suppression checks, no new slot (SEC-10).
 Blocked by: One rule list or P-n beside AD-n; File layout, frontmatter and stable IDs; Baseline freeze and drift contract; Command contract and quality gates; Glossary pages and engineering term presets; Operational contract per boundary.
 
 ### Review verdict record and evidence harvest
@@ -370,7 +370,7 @@ Blocked by: Definition of Done and Ready per boundary; Structural-fit review con
 
 Which flows are in the pool (deliver, unticketed, fix-defect, spike, refine, review-only, dependency-bump, docs-only, release, epic, hotfix, plus observe, incident and post-mortem from "Incident and post-mortem flows" and "Ship-and-observe evidence and observe phase"), which three are the preset, what are each flow's phases (Repo A's analyze split into research, AFK, and plan, HITL), inputs, hand-off artefacts, human gates, default rung and "runs in" (orchestrator / subagent / session), which stopping rule and cap gates each phase (fix ≤3 per check, review ≤2, re-plan after the second fix-of-fix), does the ladder rung set the phase mask instead of a size classifier, and which flows setup proposes per project? Hotfix gets the release-branch rule and O4/O7; security-fix is a change type, not a flow.
 
-Context: decisions.md flow-skill bullets; research-flows.md §1, §4, §8; Repo A `docs/agents/orchestration.md` (roles, phases, gates, hand-offs, escalation) and `docs/agents/steps/*.md`; research-frontier "Consensus" 6 (plan → implement → independent review → verify); research-agile §2 (refine loop), §3–§7 (rungs, who-may-apply); research-orchestration §5, §10 (rung → phase mask); research-ops §9.3, §16; research-cost §5.1; topic-groups G8; ECC orch-pipeline; claims-ledger C-60, CC-3.
+Context: decisions.md flow-skill bullets; research-flows.md §1, §4, §8; Repo A's orchestration doc (roles, phases, gates, hand-offs, escalation) and step briefs; research-frontier "Consensus" 6 (plan → implement → independent review → verify); research-agile §2 (refine loop), §3–§7 (rungs, who-may-apply); research-orchestration §5, §10 (rung → phase mask); research-ops §9.3, §16; research-cost §5.1; topic-groups G8; ECC orch-pipeline; claims-ledger C-60, CC-3.
 Blocked by: Definition of Done and Ready per boundary; Autonomy ladder and auto-merge eligibility; Flow loading profiles.
 
 ### Orchestrator ownership and phase execution
@@ -398,9 +398,9 @@ Blocked by: Flow pool and phase catalog; Harness capability matrix; Orchestrator
 
 ## Question
 
-Do flow skills ship as their own skills in pepperize/skills, as templates pruner writes into the repo, or both? Does `.agents/skills/<flow>/` as the single source with `.claude/skills` symlinks (or pointer shims) and optional `.opencode/commands` shims list and invoke the flows once each, without auto-invocation, in Claude Code, Codex, Cursor/Grok Build (Agents Window and TUI), OpenCode and Antigravity? Can a ticket started in one tool resume in another from the Status block, branch, ticket key and `.agents/handoff/<KEY>/` alone (`.worktreeinclude` with `.agents/handoff/`, agent IDs in Status are hints void after a switch, `plan.md` beats tool plan artifacts), and does a story worktree with git-ignored hand-off files survive tool-managed cleanup (Grok AW reclaims worktrees; Codex managed worktrees start detached from the chosen branch; Cursor shares the checkout unless isolation is requested)? Judged on a fixture repo run in each tool.
+Do flow skills ship as their own skills in this repo, as templates pruner writes into the repo, or both? Does `.agents/skills/<flow>/` as the single source with `.claude/skills` symlinks (or pointer shims) and optional `.opencode/commands` shims list and invoke the flows once each, without auto-invocation, in Claude Code, Codex, Cursor/Grok Build (Agents Window and TUI), OpenCode and Antigravity? Can a ticket started in one tool resume in another from the Status block, branch, ticket key and `.agents/handoff/<KEY>/` alone (`.worktreeinclude` with `.agents/handoff/`, agent IDs in Status are hints void after a switch, `plan.md` beats tool plan artifacts), and does a story worktree with git-ignored hand-off files survive tool-managed cleanup (Grok AW reclaims worktrees; Codex managed worktrees start detached from the chosen branch; Cursor shares the checkout unless isolation is requested)? Judged on a fixture repo run in each tool.
 
-Context: decisions.md flow-skill bullets (pepperize/skills deliverable; switching harness on one repo); decisions.md "doesn't copy, ship or depend on other skills" (reconcile); research-flows.md §3, §8; research-orchestration §3, §10; research-harness-grok-antigravity.md §4–§5, §7; Agent Skills spec; claims-ledger C-22, C-23, C-57, C-58, C-61, C-76, C-78.
+Context: decisions.md flow-skill bullets (deliverable of this repo; switching harness on one repo); decisions.md "doesn't copy, ship or depend on other skills" (reconcile); research-flows.md §3, §8; research-orchestration §3, §10; research-harness-grok-antigravity.md §4–§5, §7; Agent Skills spec; claims-ledger C-22, C-23, C-57, C-58, C-61, C-76, C-78.
 Blocked by: Harness capability matrix; Flow pool and phase catalog; Harness and unharnessed flow variants; Thin loaders per tool or one AGENTS.md block.
 
 ### Reviewer fan-out and vertical-flow recipe
@@ -502,8 +502,8 @@ Blocked by: File layout, frontmatter and stable IDs; AGENTS.md block and routing
 
 Which eval cases ship (behaviour cases; cost cases incl. a second change in a fresh session on the same feature, for lifetime cost; flow-skill cases where a phase loads only its profile, in both variants, deliver per tool, tool switch after plan and resume, forced restart, unticketed stopping with "needs a ticket", `skills-ref validate` on generated flows; phase-split cases comparing one session, orchestrator + subagents and session per phase; ops case shipping into an SLO-critical boundary with no write calls to observability tools; cross-team case with owner review requested and rung ≥A2), on which fixture repos, with which metrics and pass thresholds (exploration steps, doc tokens per flow, leak rate, rework; phase split ≤1.2× one-session tokens with more blocking findings and zero guessed decisions) with and without the baseline, and what result would falsify the routing hypothesis?
 
-Context: README "Eval ideas" and study section; research-topics §9 seed 13; research-inner §5 eval ideas; pep `evals/cases/` shape; claims-ledger "Eval hooks" (one comparison per claim), C-24, C-77; research-noise §6 (pointer vs page, profile on/off, heavy spec vs topic brief); research-quality-gates §12 (fix a failing lint); research-flows §8; research-orchestration §10 ("Phase-split cost and quality eval" folded in here); research-ops §16; research-sociotech §10; research-cost §10.
-Blocked by: Measuring exploration cost in pep evals; AGENTS.md block and routing rows; Structural-fit review contract; Reviewer fan-out and vertical-flow recipe; Depth dial and docs budgets; Flow loading profiles; Command contract and quality gates; Flow skill ↔ baseline flow profiles; Orchestrator ownership and phase execution; Secure-coding defaults preset.
+Context: README "Eval ideas" and study section; research-topics §9 seed 13; research-inner §5 eval ideas; skill-repo `evals/cases/` shape; claims-ledger "Eval hooks" (one comparison per claim), C-24, C-77; research-noise §6 (pointer vs page, profile on/off, heavy spec vs topic brief); research-quality-gates §12 (fix a failing lint); research-flows §8; research-orchestration §10 ("Phase-split cost and quality eval" folded in here); research-ops §16; research-sociotech §10; research-cost §10.
+Blocked by: Measuring exploration cost in skill evals; AGENTS.md block and routing rows; Structural-fit review contract; Reviewer fan-out and vertical-flow recipe; Depth dial and docs budgets; Flow loading profiles; Command contract and quality gates; Flow skill ↔ baseline flow profiles; Orchestrator ownership and phase execution; Secure-coding defaults preset.
 
 ### SKILL.md and references split
 `wayfinder:prototype`
@@ -512,7 +512,7 @@ Blocked by: Measuring exploration cost in pep evals; AGENTS.md block and routing
 
 What stays in SKILL.md (flow, modes, rules) and what moves to `references/` (topics, question presets incl. tuning and cost questions, style kits, testing-principles, glossary presets, fine-tune incl. prune, collapse and git-signal rules, templates incl. topic brief, ops contract, PIR and evidence block, flow pool with `references/flows/<flow>.md` and `references/flows/harness.md`), so SKILL.md stays well under 500 lines and each reference loads only when its step needs it? Judged on an outline with line estimates.
 
-Context: README "Skill packaging"; research-inner §3 (pep sizes, test-enforced limits); csharp-skills `dotnet-solid-review/references/`; research-noise §6; research-flows §8; research-ops §16; research-glossary §10. Packaging of the flow skills themselves belongs to "Cross-harness skill packaging and switching".
+Context: README "Skill packaging"; research-inner §3 (skill-repo sizes, test-enforced limits); csharp-skills `dotnet-solid-review/references/`; research-noise §6; research-flows §8; research-ops §16; research-glossary §10. Packaging of the flow skills themselves belongs to "Cross-harness skill packaging and switching".
 Blocked by: Evidence gate for presets; Workflow pointers or pages; Question-round mechanics; Command contract and quality gates; Testing and principles presets; Greenfield path; Adopting existing docs; Depth dial and docs budgets; Flow loading profiles; Baseline freeze and drift contract; Structural-fit review contract; Reviewer fan-out and vertical-flow recipe; Where review checks live per harness; Autonomy ladder and auto-merge eligibility; Rule escalation and retirement on fine-tune; Page pruning and collapse on fine-tune; Verify step and reader test; Cross-harness skill packaging and switching; Flow skill ↔ baseline flow profiles; Glossary pages and engineering term presets; Ownership and socio-technical fit; Operational contract per boundary; Ship-and-observe evidence and observe phase; Incident and post-mortem flows; Orchestrator ownership and phase execution; Fine-tune git signals and divergence report; Secure-coding defaults preset.
 
 ## Wiring
@@ -525,7 +525,7 @@ Full Blocked-by set per ticket. No cycles; every title above appears once.
 - One rule list or P-n beside AD-n ← none
 - Style-kit depth ← none
 - Harness capability matrix ← none
-- Measuring exploration cost in pep evals ← none
+- Measuring exploration cost in skill evals ← none
 - Agent access to production signals ← none
 - Evidence gate for presets ← Core and conditional topics per project type
 - Workflow pointers or pages ← Core and conditional topics per project type; Flow pool and phase catalog
@@ -562,7 +562,7 @@ Full Blocked-by set per ticket. No cycles; every title above appears once.
 - Rule escalation and retirement on fine-tune ← Baseline freeze and drift contract; Structural-fit review contract; Review verdict record and evidence harvest; Autonomy ladder and auto-merge eligibility; Command contract and quality gates; Incident and post-mortem flows; Fine-tune git signals and divergence report
 - Page pruning and collapse on fine-tune ← Baseline freeze and drift contract; Depth dial and docs budgets; Flow loading profiles; Review verdict record and evidence harvest; Fine-tune git signals and divergence report
 - Verify step and reader test ← File layout, frontmatter and stable IDs; AGENTS.md block and routing rows; Structural-fit review contract; Flow loading profiles; Command contract and quality gates; Operational contract per boundary; Flow skill ↔ baseline flow profiles
-- Evals with and without the baseline ← Measuring exploration cost in pep evals; AGENTS.md block and routing rows; Structural-fit review contract; Reviewer fan-out and vertical-flow recipe; Depth dial and docs budgets; Flow loading profiles; Command contract and quality gates; Flow skill ↔ baseline flow profiles; Orchestrator ownership and phase execution; Secure-coding defaults preset
+- Evals with and without the baseline ← Measuring exploration cost in skill evals; AGENTS.md block and routing rows; Structural-fit review contract; Reviewer fan-out and vertical-flow recipe; Depth dial and docs budgets; Flow loading profiles; Command contract and quality gates; Flow skill ↔ baseline flow profiles; Orchestrator ownership and phase execution; Secure-coding defaults preset
 - SKILL.md and references split ← Evidence gate for presets; Workflow pointers or pages; Question-round mechanics; Command contract and quality gates; Testing and principles presets; Greenfield path; Adopting existing docs; Depth dial and docs budgets; Flow loading profiles; Baseline freeze and drift contract; Structural-fit review contract; Reviewer fan-out and vertical-flow recipe; Where review checks live per harness; Autonomy ladder and auto-merge eligibility; Rule escalation and retirement on fine-tune; Page pruning and collapse on fine-tune; Verify step and reader test; Cross-harness skill packaging and switching; Flow skill ↔ baseline flow profiles; Glossary pages and engineering term presets; Ownership and socio-technical fit; Operational contract per boundary; Ship-and-observe evidence and observe phase; Incident and post-mortem flows; Orchestrator ownership and phase execution; Fine-tune git signals and divergence report; Secure-coding defaults preset
 
 ## Not yet specified
@@ -571,9 +571,9 @@ Full Blocked-by set per ticket. No cycles; every title above appears once.
 - Inner and outer researcher briefs (inputs, outputs, token budget, sampling for huge repos, "not read" list, trace-one-request and git-log hot spots per boundary per claims-ledger C-28 and CC-2, team-size detection per S-11, "in code / in README / nowhere" tagging, gate detect signals per ecosystem): need the topic set, Style-kit depth, Command contract and quality gates and the eval cost numbers first.
 - Monorepo and polyglot shape (per-package pages, affected-only commands, index budget): waits on File layout, frontmatter and stable IDs and Command contract and quality gates.
 - Baseline pages as trusted agent input beyond "read from base" (prompt-injection surface, OWASP LLM01): unclear until Baseline freeze and drift contract and Where review checks live per harness settle.
-- Usage evidence on fine-tune (optional ablation run, session transcripts showing which pages were read): shape depends on Measuring exploration cost in pep evals and Page pruning and collapse on fine-tune.
+- Usage evidence on fine-tune (optional ablation run, session transcripts showing which pages were read): shape depends on Measuring exploration cost in skill evals and Page pruning and collapse on fine-tune.
 - Flow-skill upkeep on fine-tune (drift between flow skills and baseline, adding or retiring pooled flows): shape depends on Cross-harness skill packaging and switching and Flow skill ↔ baseline flow profiles.
-- Repo harness in pepperize/skills (which csharp-skills tests, eval configs and install scripts are copied): the repo holds only research today; needed before evals run.
+- Repo harness in this repo (which csharp-skills tests, eval configs and install scripts are copied): the repo holds only research today; needed before evals run.
 - "Boundary" vs "module" as the skill's own word (research-glossary §11): only if users push back; waits on Glossary pages and engineering term presets.
 
 ## Out of scope

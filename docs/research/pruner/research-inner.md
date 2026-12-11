@@ -1,6 +1,6 @@
-# Research: inputs for `pruner` (pepperize/skills)
+# Research: inputs for `pruner` (this repo)
 
-Sources: two in-house repos used as prior art, anonymized here as **Repo A** (a .NET backend with a ticket-driven agent workflow) and **Repo B** (a layered .NET desktop and device app with a large docs site); the user's own agent chat history; the sibling pep skill repos.
+Sources: two in-house repos used as prior art, anonymized here as **Repo A** (a .NET backend with a ticket-driven agent workflow) and **Repo B** (a layered .NET desktop app with a large docs site); lessons from agent use in both; the sibling language skill repos.
 
 ---
 
@@ -106,26 +106,26 @@ Sources: two in-house repos used as prior art, anonymized here as **Repo A** (a 
 
 ---
 
-## 2. User preferences from agent chats
+## 2. Lessons from agent use in Repo A and Repo B
 
-Short user-typed messages carry the signal; long generated prompts and automated review sessions were skipped. Lessons, grouped by theme:
+Lessons, grouped by theme:
 
-| Theme | What the user asked, corrected or kept |
+| Theme | Lesson |
 |---|---|
-| Docs next to code | Asked repeatedly for a very brief README next to a component: usage plus pitfalls, the minimum that prevents the same issue again. |
-| Review against docs | Asked a review to act like a mess detector and check code against architecture, development guides and READMEs; variations should improve the guidelines and docs. → Drift feeds back into docs. |
-| Post-incident docs | After a rename went wrong, asked what to write down so it won't happen again, then picked: root `development.md`, a merge-conflict section, automated guardrails; skipped the ADR, postponed contracts. → ADRs only when warranted. |
+| Docs next to code | A very brief README next to a component: usage plus pitfalls, the minimum that prevents the same issue again. |
+| Review against docs | Review acts like a mess detector and checks code against architecture, development guides and READMEs; variations should improve the guidelines and docs. → Drift feeds back into docs. |
+| Post-incident docs | After a failed rename, what got written down: root `development.md`, a merge-conflict section, automated guardrails; no ADR, contracts postponed. → ADRs only when warranted. |
 | Review vocabulary | Review style: focused, clean, tested, follows architecture and guidelines, SOLID, responsibility boundaries, layered, pragmatic, vertical and linear flows, readable, touches only what's relevant. |
-| Ask, don't guess | Corrected an agent's review findings with domain knowledge and told it to ask for the intended flow instead of guessing. |
+| Ask, don't guess | Agent review findings can be wrong on domain knowledge; the agent should ask for the intended flow instead of guessing. |
 | Document landed code | Architecture docs must show the real dependency edges; update `development.md` only for contracts actually changed; no speculative API text; if docs are accurate, report a no-op, no empty commit. → Re-run = audit, not rewrite. |
 | Short excerpts | Fix text diagrams and shorten code excerpts; don't name internal models in overviews; add a flow diagram. |
 | Temporary research | Research notes get removed; durable knowledge moves to doc comments, inline comments, a topic page, or an ADR if warranted. |
 | One topic per page | Split a large reference page into one page per topic; no left-overs after the MR. |
-| Docs structure | Kept: agentic process docs in their own folder, ADRs top level, shared human/agent docs intact, glossary at the existing path ("don't create a root GLOSSARY.md"); centralize doc checks in one page and link instead of repeating commands; one project-owned skill, no extra repo skills or helper scripts; external skills optional, never overriding project rules. Removed stale context that had leaked into docs. |
-| Review fan-out | Checked a design against existing patterns, the ticket, code design (clean architecture, mess detection, DDD, TDD) and UI components; asked "will this fit our architecture?" before accepting it. |
+| Docs structure | Agentic process docs in their own folder, ADRs top level, shared human/agent docs intact, glossary at the existing path (no root GLOSSARY.md beside it); doc checks centralized in one page and linked instead of repeating commands; one project-owned skill, no extra repo skills or helper scripts; external skills optional, never overriding project rules. Stale context that leaks into docs gets removed. |
+| Review fan-out | Check a design against existing patterns, the ticket, code design (clean architecture, mess detection, DDD, TDD) and UI components; ask "will this fit our architecture?" before accepting it. |
 | Layer vocabulary | Split work by layer ("sync after write in the app layer, reset in the driver layer"). |
 
-Recurring preferences:
+Recurring lessons:
 - Brief, focused, minimal; one topic per page; docs next to code; shorten excerpts; no internal type dumps in overviews.
 - Diagrams wanted for flows (mermaid or text), short.
 - Accuracy over aspiration: document landed code, document deviations as facts, no speculative APIs; no-op re-runs are fine.
@@ -136,7 +136,7 @@ Recurring preferences:
 
 ---
 
-## 3. pep skill repo conventions
+## 3. Skill repo conventions
 
 | Aspect | csharp-skills | java-skills | php-skills | a private domain-skill repo | embedded_cplusplus_skills |
 |---|---|---|---|---|---|
@@ -177,7 +177,7 @@ assert:
 - **`dotnet-agent-instructions`** (63) / `java-agent-instructions` / `php-agent-instructions`: install an idempotent **marked block** (`<!-- dotnet-skills:self-review:start --> … :end -->`) into `AGENTS.md` (else `CLAUDE.md`, else create `AGENTS.md`; both → `AGENTS.md` only), via bundled Python installer; preserves surrounding text; rejects unmatched/duplicate markers. Explicitly does not infer architecture.
 - **`dotnet-solid-review`** + `references/design-principles.md`: design review vocabulary with canonical principle names; review guidance should link to it, not copy it.
 - **`dotnet-testing`**: test conventions (NUnit/Moq defaults, London-style units, FIRST, naming).
-- Non-pep, installed: `mattpocock-skills:setup-matt-pocock-skills` (explore → present findings → one question per section with a recommended default → write; templates as sibling `.md` files; writes an `## Agent skills` section into AGENTS.md with `### Issue tracker / ### Triage labels / ### Domain docs`; Repo B and Repo A both carry its output). `mattpocock-skills:domain-modeling` owns `GLOSSARY.md` + ADRs; `codebase-design` owns module vocabulary. `ecc:update-codemaps`, `ecc:codebase-onboarding`, `ecc:architecture-decision-records`, `ecc:hexagonal-architecture` overlap partially.
+- Third-party, installed: `mattpocock-skills:setup-matt-pocock-skills` (explore → present findings → one question per section with a recommended default → write; templates as sibling `.md` files; writes an `## Agent skills` section into AGENTS.md with `### Issue tracker / ### Triage labels / ### Domain docs`; Repo B and Repo A both carry its output). `mattpocock-skills:domain-modeling` owns `GLOSSARY.md` + ADRs; `codebase-design` owns module vocabulary. `ecc:update-codemaps`, `ecc:codebase-onboarding`, `ecc:architecture-decision-records`, `ecc:hexagonal-architecture` overlap partially.
 
 Gap `pruner` fills: none of these **writes the architecture map**. The language skills *apply* a style once activated; `*-agent-instructions` installs routing; mattpocock covers glossary/ADR/issue tracker. Nobody produces ARCHITECTURE.md, the style declaration that activates the language skills, or the per-boundary doc index.
 
@@ -203,7 +203,7 @@ Process (mirror `setup-matt-pocock-skills`): explore (manifests, project refs/im
 
 Re-run = audit: diff the map against real project references/imports, update only facts that changed, record deviations, report no-op when accurate, no speculative APIs. Keep the AGENTS.md part inside idempotent markers (`<!-- pruner:start/end -->`); never rewrite the whole file.
 
-Size targets (what the user kept vs. what bloated): ARCHITECTURE.md ≤ ~120 lines; boundary pages ≤ ~80; AGENTS.md block ≤ ~15 lines. Keep workflow/process, git, Jira and evidence rules out of it (Repo B's 129-line AGENTS.md and 1000-line workflow are the counterexample).
+Size targets (what held vs. what bloated): ARCHITECTURE.md ≤ ~120 lines; boundary pages ≤ ~80; AGENTS.md block ≤ ~15 lines. Keep workflow/process, git, issue-tracker and evidence rules out of it (Repo B's 129-line AGENTS.md and 1000-line workflow are the counterexample).
 
 Language-agnostic: derive boundaries from the repo's own units (`.csproj`/solution, Maven/Gradle modules, `composer.json` namespaces, packages/workspaces, services in compose/k8s); hand off style-specific coding rules to `dotnet-|java-|php-clean-architecture`/`-ddd-architecture` by name; don't restate them.
 

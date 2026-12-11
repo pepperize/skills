@@ -1,6 +1,6 @@
 # pruner proposal: fit against the research
 
-For: the user and the next session. Compares [`part-1.md`](part-1.md) with `decisions.md` (binding), `map-draft.md`, `claims-ledger.md`, `research-agile.md`, `research-flows.md`, `research-noise.md` and the earlier [`sdlc-architect fit`](../sdlc-architect/fit.md). Decided already: name `pruner`, continuously run, bonsai philosophy holds (decisions.md). Nothing else here is binding until the user answers §7.
+Compares [`part-1.md`](part-1.md) with `decisions.md` (binding), `map-draft.md`, `claims-ledger.md`, `research-agile.md`, `research-flows.md`, `research-noise.md` and the earlier [`sdlc-architect fit`](../sdlc-architect/fit.md). Decided already: name `pruner`, continuously run, bonsai philosophy holds (decisions.md). Nothing else here is binding until §7 is settled.
 
 ## 1. What changes: from setup tool to continuous flow
 
@@ -30,7 +30,7 @@ The philosophy adds no new rule; it names the stance the research already took. 
 | — | Fine-tune (mini-ATAM, drift table, review-log) | **prune** = fine-tune: drift, deletion test, rung changes. Periodic or after a non-empty delta |
 | `tend`: per-task loop | `/deliver`, `/unticketed` flow skills (research-flows) | **Decided:** no tend mode. `deliver` and `unticketed` are the per-task loop and carry tend's parts (route → classify → wire before cutting → handoff line) |
 
-Decided (decisions.md, skill split): pepperize/skills ships `pruner`, `deliver`, `unticketed`; pruner deploys `deliver` and `unticketed` into the downstream repo. pruner keeps two modes, setup and fine-tune (names decided, no seed / prune).
+Decided (decisions.md, skill split): the skill repo ships `pruner`, `deliver`, `unticketed`; pruner deploys `deliver` and `unticketed` into the downstream repo. pruner keeps two modes, setup and fine-tune (names decided, no seed / prune).
 
 ## 4. Risk tiers vs the autonomy ladder
 
@@ -59,7 +59,7 @@ Same as sdlc-architect fit §3, still unanswered there: `scripts/` (now Python: 
 | Tend reads overview + all touching ADRs | ~2k tokens per task; routed reading | Route by `read_when`; ADRs only when the delta is non-empty |
 | ADR before "significant Tier 2" | ADR only for structural delta (sdlc-architect fit §2.3) | ADR when the delta names an AD-n, boundary or rule; not per feature |
 
-## 7. Questions for the user
+## 7. Open questions
 
 1. ~~Modes~~ Decided: no tend mode; pruner + deliver + unticketed; modes stay setup / fine-tune.
 2. ~~Tend~~ Decided: lives in `deliver` and `unticketed`.

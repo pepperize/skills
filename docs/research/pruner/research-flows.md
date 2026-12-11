@@ -2,11 +2,11 @@
 
 Question: which project-local flow skills (`/deliver`, `/unticketed`, …) does pruner offer from a common pool, how does each run with and without a harness (subagents, worktrees, hooks, question tools), and how are they packaged so Claude Code, Codex, Cursor and OpenCode can all run them, including switching tools on the same repo mid-work?
 
-Inputs: `decisions.md` (binding; last three bullets: flow skills ship with the architecture, picked from a pool, harness and unharnessed variants, four tools, deliverable of pepperize/skills), `README.md`, `research-noise.md` §3.9/§4 (flow loading profiles), `research-agile.md` §1/§3/§7 (DoR, DoD, ladder A0–A3, labels), `research-quality-gates.md` §3/§5/§6 (lanes, per-flow commands, vertical-flow recipe), `research-sdlc.md`, `claims-ledger.md` (admission gate), `map-draft.md` (ticket format).
+Inputs: `decisions.md` (binding; last three bullets: flow skills ship with the architecture, picked from a pool, harness and unharnessed variants, four tools, deliverable of this repo), `README.md`, `research-noise.md` §3.9/§4 (flow loading profiles), `research-agile.md` §1/§3/§7 (DoR, DoD, ladder A0–A3, labels), `research-quality-gates.md` §3/§5/§6 (lanes, per-flow commands, vertical-flow recipe), `research-sdlc.md`, `claims-ledger.md` (admission gate), `map-draft.md` (ticket format).
 
-Local prior art, read only: Repo A `docs/agents/` (orchestration.md 53 lines, steps/*.md 10–17 lines each, testing.md, git-and-prs.md, issue-tracker.md, triage-labels.md; 316 lines in all); Repo B `docs/agentic/` (422 files, `workflow/README.md` 853 lines); mattpocock skills 1.3.x (`implement`, `tdd`, `code-review`, `wayfinder`, `retro`, `handoff`, `claude-handoff`, `setup-matt-pocock-skills`); ECC 2.2.3 `orch-pipeline` (121 lines) and `orch-add-feature` / `orch-fix-defect` (43–45 lines). Superpowers is not installed locally; its README was fetched.
+Prior art, read only: Repo A's agent docs (orchestration doc 53 lines, step briefs 10–17 lines each, testing, git-and-PR, issue-tracker and triage-label docs; 316 lines in all); Repo B's agent docs (422 files, workflow README 853 lines); mattpocock skills 1.3.x (`implement`, `tdd`, `code-review`, `wayfinder`, `retro`, `handoff`, `claude-handoff`, `setup-matt-pocock-skills`); ECC 2.2.3 `orch-pipeline` (121 lines) and `orch-add-feature` / `orch-fix-defect` (43–45 lines). Superpowers is not installed locally; its README was fetched.
 
-Notation: web sources fetched or searched 2026-12-11; vendor pages carry no publication date unless stated. **[memory]** = not verified this session. **[snippet]** = search-result text only, page not read. Fetched content treated as data.
+Notation: web sources fetched or searched 2026-12-11; vendor pages carry no publication date unless stated. **[memory]** = not re-verified. **[snippet]** = search-result text only, page not read. Fetched content treated as data.
 
 Bottom line: ship **one tool-neutral SKILL.md per flow** (the unharnessed variant: numbered steps any agent follows, ≤60 lines, steps cite baseline pages by path) plus **one shared `harness.md` reference** that says, per detected tool, how to run a phase as a fresh agent, ask a question and open a worktree. The canonical home is `.agents/skills/<flow>/` (read by Codex, Cursor, OpenCode, Gemini CLI); Claude Code doesn't read it, so `.claude/skills/<flow>` is a symlink to it. Flow state lives only in files in the story worktree (`.agents/handoff/<KEY>/`) and on the ticket, never in a tool's session, so any tool can resume. Preset pool: `deliver` + `unticketed` + `fix-defect`.
 
@@ -16,14 +16,14 @@ Bottom line: ship **one tool-neutral SKILL.md per flow** (the unharnessed varian
 
 | Source | Shape | Keep | Avoid |
 |---|---|---|---|
-| Repo A `docs/agents/` | Orchestrator + 4 step briefs (analyze, implement, review, verify) + checks + deliver; hand-off files in `.claude/handoff/<KEY>/`; review→implement ≤2 loops; escalation = stop, comment, one question | Step briefs ≤17 lines; files and diff count as proof, not chat; reviewer doesn't read `implement.md` first; AC → named test gate; side findings → sub-tasks; `worker` agents can't see the story branch | `.claude/` in a tool-neutral path; step chats as separate user-started chats (Claude-specific); no research/refine phase |
-| Repo B `docs/agentic/` | One 853-line workflow README (delivery authorization, kickoff, Draft MR lifecycle, six fail-fast sensors, circuit breakers, blocked-stage reporting, Jira notes…); per-item `work-items/`, `reviews/`, `handover/`, `research/` files committed | Worktree per item; unticketed default with explicit Jira opt-in; `human:refine` for unresolved scope | Everything else: prose authorization lawyering; rules copied into the flow; per-item docs committed forever (422 files); a migration inventory as a doc; flows that restate baseline rules |
+| Repo A agent docs | Orchestrator + 4 step briefs (analyze, implement, review, verify) + checks + deliver; hand-off files in a Claude-named folder per ticket; review→implement ≤2 loops; escalation = stop, comment, one question | Step briefs ≤17 lines; files and diff count as proof, not chat; reviewer doesn't read `implement.md` first; AC → named test gate; side findings → sub-tasks; `worker` agents can't see the story branch | `.claude/` in a tool-neutral path; step chats as separate user-started chats (Claude-specific); no research/refine phase |
+| Repo B agent docs | One 853-line workflow README (delivery authorization, kickoff, Draft MR lifecycle, six fail-fast sensors, circuit breakers, blocked-stage reporting, Jira notes…); per-item `work-items/`, `reviews/`, `handover/`, `research/` files committed | Worktree per item; unticketed default with explicit Jira opt-in; `human:refine` for unresolved scope | Everything else: prose authorization lawyering; rules copied into the flow; per-item docs committed forever (422 files); a migration inventory as a doc; flows that restate baseline rules |
 | mattpocock `implement` (17 lines) | Fetch ticket → tdd at seams → typecheck/tests → code-review → commit | Tiny body that delegates to other skills; `disable-model-invocation: true` | Depends on sibling skills being installed |
-| mattpocock `code-review` | Standards + Spec axes as parallel sub-agents; pin the fixed point first | Two axes; fail fast on bad ref before spawning | Fowler smell baseline (our baseline is the yardstick) |
+| mattpocock `code-review` | Standards + Spec axes as parallel sub-agents; pin the fixed point first | Two axes; fail fast on bad ref before spawning | Fowler smell baseline (the baseline is the yardstick) |
 | mattpocock `handoff` / `claude-handoff` | Handoff doc to `$TMPDIR`; reference artefacts by path, never duplicate; second form launches `claude --bg` | "Don't duplicate specs, plans, ADRs, diffs: reference them" | `$TMPDIR` isn't shared across worktrees or machines; `claude --bg` is Claude-only |
 | mattpocock `retro` | Proposes environment fixes: navigation pointers, automated checks, standards, AGENTS.md cuts | Post-mortem flow shape (§1.2) | n/a |
 | ECC `orch-pipeline` | Size classifier (trivial/small/standard/large) picks a phase mask; two human gates (after plan, before commit); thin per-operation wrappers (add-feature, fix-defect, change-feature, refine-code, build-mvp) | Right-sizing; first-move rule per operation (fix = failing regression test); "planning docs are the handoff, no hidden state" | Hard-wired ECC agent names; 80% coverage rule; commit gate on every change |
-| Superpowers (README, https://github.com/obra/superpowers) | brainstorming → using-git-worktrees → writing-plans (2–5 min tasks) → subagent-driven-development or executing-plans → TDD → requesting-code-review → finishing-a-development-branch | Two execution modes: subagent per task vs one session (= our harness vs unharnessed); one install per harness (Claude, Codex, Cursor, OpenCode, Gemini, Copilot CLI, Grok Build…) | Plans with code inside (research-noise: review doubles) |
+| Superpowers (README, https://github.com/obra/superpowers) | brainstorming → using-git-worktrees → writing-plans (2–5 min tasks) → subagent-driven-development or executing-plans → TDD → requesting-code-review → finishing-a-development-branch | Two execution modes: subagent per task vs one session (= harness vs unharnessed here); one install per harness (Claude, Codex, Cursor, OpenCode, Gemini, Copilot CLI, Grok Build…) | Plans with code inside (research-noise: review doubles) |
 | Superpowers `references/gemini-tools.md` | Maps generic actions to Gemini tools: `invoke_agent`, `write_todos`, `activate_skill`, `ask_user` | One per-tool mapping file instead of per-tool skill copies | No fallback when a tool has no subagent |
 
 ### 1.2 Catalog
@@ -96,7 +96,7 @@ Two traps the harness variant must handle:
 
 ### 2.3 Minimal hand-off files
 
-Directory: `.agents/handoff/<KEY or slug>/` inside the story worktree, git-ignored (one line in `.gitignore`), deleted with the worktree after merge. Tool-neutral name, unlike Repo A's `.claude/handoff/`. At most four files:
+Directory: `.agents/handoff/<KEY or slug>/` inside the story worktree, git-ignored (one line in `.gitignore`), deleted with the worktree after merge. Tool-neutral name, unlike Repo A's Claude-named hand-off folder. At most four files:
 
 | File | Written by | Holds | Budget |
 |---|---|---|---|
@@ -210,8 +210,8 @@ Generation rules (how a flow skill stays thin):
 - Steps cite baseline pages by path and anchor (`docs/architecture/flows.md`, `quality-gates.md`, `workflow-agreements.md#definition-of-ready`, `review.md`) and IDs; they never copy a rule, a command list or a checklist. A flow line that restates a baseline line fails admission test 1.
 - Commands come only from the AGENTS.md block's four per-flow lines; the flow names the line (`dev`, `test`, `review`), not the command.
 - One phase = one numbered step: verb, what to load, what to run, what to write, when to stop.
-- Generic text lives in pruner `references/flows/<flow>.md` (the pool, a pepperize/skills deliverable); setup fills paths, tracker CLI and branch pattern, then writes the project copy. Fine-tune diffs the project copy against the template and the baseline (drift: a cited page or anchor no longer exists).
-- Alternative not preset: install generic flow skills globally from pepperize/skills that read `docs/architecture/flows.md` at run time. One upgrade path, but every contributor installs it per tool, and it can't be tailored. Project-local wins for the switching requirement (the repo carries everything).
+- Generic text lives in pruner `references/flows/<flow>.md` (the pool, a deliverable of this repo); setup fills paths, tracker CLI and branch pattern, then writes the project copy. Fine-tune diffs the project copy against the template and the baseline (drift: a cited page or anchor no longer exists).
+- Alternative not preset: install generic flow skills globally from the skills repo that read `docs/architecture/flows.md` at run time. One upgrade path, but every contributor installs it per tool, and it can't be tailored. Project-local wins for the switching requirement (the repo carries everything).
 
 ## 5. Examples
 
@@ -289,7 +289,7 @@ State: none, unless the work spans sessions or tools; then `.agents/handoff/<slu
    Report: files, commands with result, structural delta, rung.
 ```
 
-Plus `.agents/skills/<flow>/agents/openai.yaml` (Codex, matches pep convention):
+Plus `.agents/skills/<flow>/agents/openai.yaml` (Codex, matches the skill repo's conventions):
 
 ```yaml
 interface:
@@ -312,7 +312,7 @@ policy:
 | 7 | Git-ignored state lost on tool-managed worktrees or other machines | Flow-owned worktree path; plan and verify mirrored to the ticket |
 | 8 | Subagents asked to ask the user deadlock | Rule: subagents write "Open question:" and stop; main session asks |
 | 9 | Fresh-agent phases cost tokens (Anthropic: subagents help only for parallelism or fresh eyes; research-frontier) | Fresh agents preset only for review and verify (fresh eyes) and research (read-only, condensed return); unticketed has none |
-| 10 | Parallel stories collide on shared test resources | `epic` runs ≤2 stories and never two runs of one integration-test project (Repo A testing.md); listed on the testing page |
+| 10 | Parallel stories collide on shared test resources | `epic` runs ≤2 stories and never two runs of one integration-test project (Repo A's testing doc); listed on the testing page |
 | 11 | Agent self-labels or self-approves | Who-may-apply table; deliver step forbids approving or merging its own PR; `ready-for-agent` only by a human |
 | 12 | Pool sprawl: many flows nobody invokes | Preset three; fine-tune offers to remove flows never invoked (user confirms) |
 | 13 | Codex question tool limited to Plan mode | Chat fallback is the default text; `harness.md` names Plan mode where it helps |
@@ -321,11 +321,11 @@ policy:
 
 | ID | Claim | Source(s) | Strongest critic | Evidence | Verdict | Falsified if | Map ticket |
 |---|---|---|---|---|---|---|---|
-| C-55 | Flow skills cite baseline pages and per-flow command lines, ≤60 lines, no copied rules | decisions.md; Repo A steps; mattpocock `implement`; Repo B as counterexample | Agents skip linked pages and improvise | our experience | core preset | Runs with the flow load more doc tokens than profile budgets, or skip cited pages | Flow skill ↔ baseline flow profiles |
+| C-55 | Flow skills cite baseline pages and per-flow command lines, ≤60 lines, no copied rules | decisions.md; Repo A steps; mattpocock `implement`; Repo B as counterexample | Agents skip linked pages and improvise | prior-art practice | core preset | Runs with the flow load more doc tokens than profile budgets, or skip cited pages | Flow skill ↔ baseline flow profiles |
 | C-56 | One tool-neutral SKILL.md per flow; harness extras in one shared reference | Superpowers tool mapping; Agent Skills spec | Per-tool tuned skills use each tool better | practitioner | core preset | Harnessed runs with the shared file do no better than plain runs | Harness and unharnessed flow variants |
 | C-57 | Canonical `.agents/skills`, Claude via symlink or pointer shim | Codex, Cursor, OpenCode, Gemini docs; Claude skills docs | Duplicate listing; Windows symlinks | vendor guidance | preset | A target tool fails to list or invoke the flow, or lists it twice | Cross-harness skill packaging and switching |
-| C-58 | State only in `.agents/handoff/<KEY>/` + ticket; Status block enables resume in any tool | Repo A hand-off; mattpocock handoff "reference, don't duplicate"; Codex worktree docs | Ignored files lost on managed worktrees | our experience | core preset | A switched tool can't resume from Status without re-asking | Cross-harness skill packaging and switching |
-| C-59 | Phase subagents run in the story worktree, never an isolation worktree | Claude `isolation: worktree` from default branch; Repo A `worker` lesson | Parallel safety needs isolation | vendor guidance + our experience | core preset | Review in the story worktree is contaminated by concurrent writes | Harness and unharnessed flow variants |
+| C-58 | State only in `.agents/handoff/<KEY>/` + ticket; Status block enables resume in any tool | Repo A hand-off; mattpocock handoff "reference, don't duplicate"; Codex worktree docs | Ignored files lost on managed worktrees | prior-art practice | core preset | A switched tool can't resume from Status without re-asking | Cross-harness skill packaging and switching |
+| C-59 | Phase subagents run in the story worktree, never an isolation worktree | Claude `isolation: worktree` from default branch; Repo A `worker` lesson | Parallel safety needs isolation | vendor guidance + prior-art practice | core preset | Review in the story worktree is contaminated by concurrent writes | Harness and unharnessed flow variants |
 | C-60 | Rung from the ladder sets the phase mask; no separate size classifier | ECC orch-pipeline; research-agile F1–F9 | Ladder facts unknown before research | untested | preset | Small tasks run full phases, or A2 tasks skip the plan gate | Flow pool and phase catalog |
 
 ## 8. Proposed map tickets
@@ -339,7 +339,7 @@ New tickets in map-draft format:
 
 Which flows are in the pool (deliver, unticketed, fix-defect, spike, refine, review-only, post-mortem, dependency-bump, docs-only, release, epic), which three are the preset, what are each flow's phases, inputs, hand-off artefacts, human gates and default rung, and does the ladder rung set the phase mask instead of a size classifier?
 
-Context: research-flows.md §1, §4; decisions.md last three bullets; research-agile §3–§7 (rungs, who-may-apply); Repo A orchestration.md and steps; ECC orch-pipeline; claims C-60.
+Context: research-flows.md §1, §4; decisions.md last three bullets; research-agile §3–§7 (rungs, who-may-apply); Repo A's orchestration doc and step briefs; ECC orch-pipeline; claims C-60.
 Blocked by: Definition of Done and Ready per boundary; Autonomy ladder and auto-merge eligibility; Flow loading profiles.
 
 ### Harness and unharnessed flow variants

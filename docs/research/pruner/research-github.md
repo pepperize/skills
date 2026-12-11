@@ -1,6 +1,6 @@
 # Research: prior art for a `pruner` skill
 
-Scope: what exists on GitHub (and the docs around it) for generating and maintaining an ARCHITECTURE.md as the shared entry point for humans and coding agents. Date of research: 2026-12-11. `pepperize/skills` is currently an empty repo (size 0, no contents), so there is no in-house prior art to stay consistent with.
+Scope: what exists on GitHub (and the docs around it) for generating and maintaining an ARCHITECTURE.md as the shared entry point for humans and coding agents. Date of research: 2026-12-11. The skill repo is currently empty (size 0, no contents), so there is no in-house prior art to stay consistent with.
 
 All fetched content was treated as data. Quotes are kept out; everything is paraphrased.
 
@@ -57,7 +57,7 @@ Borrow from rust-analyzer specifically: the **inline invariant/boundary markers*
   - Re-runs: if an `## Agent skills` block already exists, update it in place; never duplicate; never overwrite surrounding user edits. Edit CLAUDE.md if it exists, else AGENTS.md, else ask; never create the second one.
   - Routing: writes a small block into CLAUDE.md/AGENTS.md that points to `docs/agents/*.md` (one line summary + "See ..."). This is exactly the progressive-disclosure pointer pattern.
   - Domain docs: single-context (`GLOSSARY.md` + `docs/adr/`) by default; multi-context (`GLOSSARY-MAP.md` -> per-context `GLOSSARY.md` + `src/<ctx>/docs/adr/`) only on monorepo signals. Consumers proceed silently if files are missing; files are created lazily by `domain-modeling`.
-- `engineering/wayfinder/SKILL.md`: the "wayfinder" style referenced in the brief. A **map** (index, not store) with Destination, Notes, Decisions so far (one line + link each), Not yet specified (fog), Out of scope. Tickets typed research (AFK, subagent) / prototype / grilling (HITL) / task. One ticket per session; resolving a ticket graduates fog into new tickets.
+- `engineering/wayfinder/SKILL.md`: the "wayfinder" style. A **map** (index, not store) with Destination, Notes, Decisions so far (one line + link each), Not yet specified (fog), Out of scope. Tickets typed research (AFK, subagent) / prototype / grilling (HITL) / task. One ticket per session; resolving a ticket graduates fog into new tickets.
   - Borrow: "index, not store" (each fact lives in exactly one place, the index gists and links); "Not yet specified" and "Out of scope" sections map nicely onto *undocumented boundaries* and *deliberately not documented*; research via parallel subagents, decisions via the human.
   - Avoid: issue-tracker coupling. For an ARCHITECTURE.md skill, the loop can live in the conversation; persistent fog can live as a short "Not yet documented" list in the doc or the skill's state.
 - `engineering/codebase-design/SKILL.md`: strict vocabulary (module, interface, depth, seam, adapter, leverage, locality), deletion test, "one adapter = hypothetical seam, two = real". Borrow the idea of a fixed vocabulary for the doc's terms; don't import Matt's specific terms into a language-agnostic, style-agnostic skill (they explicitly avoid "boundary", which clashes with DDD/hexagonal wording the brief needs).
@@ -179,7 +179,7 @@ Do docs link to them? Rarely. rust-analyzer states invariants in prose and *sepa
 
 Selection rule: the authors themselves say most or all of the code was written by coding agents. Star counts were taken from the GitHub API on 2026-12-11.
 
-Design lens (user clarification): `pruner` writes a project-specific style description (concrete layer names, folders, dependency rules) straight into ARCHITECTURE.md. It does not depend on or copy style skills. For each repo below, the note says how it states its chosen style in its own terms.
+Design lens: `pruner` writes a project-specific style description (concrete layer names, folders, dependency rules) straight into ARCHITECTURE.md. It does not depend on or copy style skills. For each repo below, the note says how it states its chosen style in its own terms.
 
 | Repo | Stars | Agent-built claim | Architecture docs | Agent-context routing | Workflow docs |
 |---|---|---|---|---|---|
@@ -216,7 +216,7 @@ Design lens (user clarification): `pruner` writes a project-specific style descr
 | obra/superpowers | brainstorming -> writing-plans -> executing-plans / subagent-driven-development -> requesting-code-review / receiving-code-review -> verification-before-completion -> finishing-a-development-branch (merge, PR or discard) | Skills only; nothing written into the repo | none | none |
 | mattpocock/skills | grill-with-docs / to-spec -> to-tickets -> triage -> implement / tdd -> code-review (standards axis + spec axis in parallel) -> pr; wayfinder for multi-session efforts | `setup-matt-pocock-skills` writes `docs/agents/{issue-tracker,triage-labels,domain}.md` plus an `## Agent skills` pointer block in CLAUDE.md/AGENTS.md | Five canonical roles mapped to repo label strings: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix` | `retro`: reviews a session and proposes **environment** fixes: navigation pointers, automated checks ("mechanical violation -> deterministic check, full stop"), coding standards for judgment calls, AGENTS.md pruning, tool economy, information access. This is a post-mortem that feeds back into docs and checks. |
 | ECC | `orch-*` pipelines (add-feature, fix-defect, change-feature, refine-code), `prp-plan` -> `prp-implement` -> `prp-pr`, `code-review`, `quality-gate`, epic-* (decompose, claim, sync, unblock) | Skills; `living-docs-governance` keeps Status (delete-zone) and History (decision log, incidents) roles | epic/issue labels via GitHub | History role records material incidents and intentional removals. `brownfield-retrospective` skill. |
-| Repo A (in-house) | analyze -> implement -> checks -> review -> verify -> deliver, one chat per step, hand-off files in `.claude/handoff/<KEY>/`, gates per phase | `docs/agents/{orchestration,coding-standards,testing,git-and-prs}.md` + `docs/agents/steps/*.md`, pointed to from CLAUDE.md via `@` imports | Jira ABC, triage labels file | Escalation section; side findings become sub-tasks |
+| Repo A (in-house) | analyze -> implement -> checks -> review -> verify -> deliver, one chat per step, hand-off files in a git-ignored folder per ticket, gates per phase | Agent docs for orchestration, coding standards, testing and git/PRs + one brief per step, pointed to from CLAUDE.md via `@` imports | issue tracker, triage labels file | Escalation section; side findings become sub-tasks |
 | OpenClaw | local review -> PR -> bot review (ClawSweeper advisory) -> landing via maintainer skill | `docs/reference/pull-request-review-flow.md`, `.agents/skills/openclaw-pr-maintainer/` (+ `references/landing.md`, `media.md`) | duplicate tagging skill; CODEOWNERS for routing | rules-for-rules; incident-response docs |
 | beads | issue (when warranted) -> branch -> PR `Closes #` -> CI -> review | AGENTS.md "How work flows here", CONTRIBUTING*.md | `status/*` labels | ADRs never rewritten, only superseded |
 | CodexBar | | `docs/ISSUE_LABELING.md` with axes and a per-issue label budget | type/priority/area/provider/workflow | |
@@ -240,7 +240,7 @@ Takeaways for `pruner`:
 | **Text-model diagrams** | PlantUML, Mermaid (flowchart/C4/sequence/class), Structurizr DSL | Covered in section 4. In agent-built repos Mermaid is rare: rust-analyzer, FastRender and claudes-c-compiler use prose plus ASCII pipelines. The executable variants are ArchUnit `adhereToPlantUmlDiagram` (diagram = rule) and Spring Modulith `Documenter` (diagram generated from the verified model). | | | Diagrams generated from a model or from dependency-tool output (dependency-cruiser `-T mermaid`, Tach `show --mermaid`, deptrac MermaidJS) don't drift; hand-drawn ones do. |
 
 Takeaways for `pruner`:
-- **Steal BMAD's `AD-n` shape for invariants:** each binding architecture rule gets an ID, the boundary it **binds**, the failure it **prevents**, the **rule** in one active-voice sentence, and (our addition) **enforced by** a check or "unenforced". Stable IDs give drift detection anchors, reviewer-checklist items, and link targets from ADRs, specs and tests.
+- **Steal BMAD's `AD-n` shape for invariants:** each binding architecture rule gets an ID, the boundary it **binds**, the failure it **prevents**, the **rule** in one active-voice sentence, and (addition) **enforced by** a check or "unenforced". Stable IDs give drift detection anchors, reviewer-checklist items, and link targets from ADRs, specs and tests.
 - **Align boundaries with spec units:** if the repo uses OpenSpec capabilities, spec-kit `specs/NNN-*`, or Kiro specs, the codemap entry for each boundary should name its spec folder and test location. Then the chain *boundary -> spec -> scenario -> test* is navigable.
 - **Treat spec-kit's constitution and Kiro's `structure.md` as existing owners:** detect them and link them; don't duplicate principles in ARCHITECTURE.md (one owner per fact).
 - **Brand-new projects:** spec-kit's "pick one structure option and record the decision with real paths" is the right pattern for greenfield. Propose 2-3 layouts for the chosen style with concrete folder trees, let the user pick, and record the decision (and an ADR if it is hard to reverse).
@@ -261,7 +261,7 @@ Takeaways for `pruner`:
 
 ---
 
-## 10. Constraint: markdown only (user, late clarification)
+## 10. Constraint: markdown only
 
 The skill delivers Markdown only: readable by humans, built for good agent context management. It installs no tools, adds no CI, and runs no generators. Enforcement that already exists in the repo is at most linked. What this changes in the findings above:
 
