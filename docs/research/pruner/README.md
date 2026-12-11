@@ -207,6 +207,7 @@ Open security questions (research-security §13, each also on its map ticket):
 | `claims-ledger.md` | 119 claims with unique IDs (C-1–C-78, G-1–6, CC-1–8, S-1–13), critics, admission gate, demotions, eval hooks, ID history |
 | `topic-groups.md` | 10 topic groups, phase matrix, question order, layout |
 | `review-notes.md` | Independent review of the research: purpose, v1 cut, gaps, map shape, open questions. Its cuts and merges are not applied |
+| `followers/` | Follower notes kept as received (`notes-1-no-access.md`, `notes-2-own-pass.md`, `notes-3-reassessment.md`) and `lead-review.md`, which checks each against the research. Not binding |
 | `review-notes-2.md` | Second independent pass, same questions; mostly overlaps `review-notes.md`, `decisions.md` wins where they differ |
 | `proposals/` | External proposals kept as received, each with a `fit.md`: sdlc-architect, pruner (open questions in `pruner/fit.md` §7, `pruner/challenge.md`) |
 | `briefs/validate-open.md` | Self-contained prompt for other agents to challenge the design |
