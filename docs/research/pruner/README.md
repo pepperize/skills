@@ -23,7 +23,7 @@ pruner is an opinionated, language- and harness-agnostic meta skill. It discover
 |---|---|---|
 | Baseline | Thin, frozen: architecture, engineering principles, quality gates, working agreements, SDLC flows. Defines how the project works | Every change and every review cites it |
 | `/deliver` | Tailored flow skill for ticket-driven work | A ticket is picked up |
-| `/unticketed` | Tailored flow skill for ad-hoc work | Work without a ticket; stops with "needs a ticket" when it grows |
+| `/unticketed` | Tailored flow skill for hotfixes, ad-hoc, sidecar and very small tasks | Work without the tracker; PR is the record; runs through A2, stops at A3 (decisions.md, round 1) |
 
 The baseline defines how the project works; the two skills operationalize it. Structural-fit review and continuous feedback (structural delta → fine-tune) keep all three aligned as the project evolves.
 
