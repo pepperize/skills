@@ -96,9 +96,16 @@ docs/architecture/index.md          primer + bird's-eye view + one mermaid diagr
 docs/architecture/<topic>.md        one topic each: rules, structure, quality, testing, principles, … (≤80)
 docs/architecture/boundaries/<b>.md one page per boundary that meets 2+ split criteria (≤80)
 docs/adr/NNNN-*.md                  ADRs, MADR-style, superseded not edited (≤60)
+docs/architecture/quality-gates.md  gate policy only: gates, lanes, ratchets; links commands (≤40)
+docs/development/index.md           daily commands: build, lint, format, test, run, ci-watch, cleanup (≤40)
+docs/development/setup.md           one-time setup; never routed from the block (≤40)
+docs/development/branches.md        branch name, worktree path, cleanup after merge (≤30)
+docs/development/<task>.md          only when a task needs >3 lines of detail (≤40)
 docs/workflow/<flow>.md             only when no existing doc owns the flow (≤30)
-AGENTS.md / CLAUDE.md               marked block: 1 pointer + ≤10 deep links (≤13 lines)
+AGENTS.md / CLAUDE.md               marked block: 1 pointer + ≤10 relative links (≤13 lines); other lines split into docs/ on a yes
 ```
+
+Round 2 (decisions.md): commands moved to `docs/development/`, fat vendor files split by topic into `docs/` with relative links, a `ci` phase (watch, fix after CI, re-review) in both flows, and branch, worktree and cleanup rules.
 
 Every page: frontmatter (`summary`, `read_when`, `applies_to`, `boundary`, `status`, `verified_against`), a "For:" role line, an "Up:" link. Stable IDs: `B-x` boundaries, `AD-n` invariants (Statement / Rationale / Implications / Checked by), `DV-n` deviations, `P-n` principles.
 
@@ -209,7 +216,7 @@ Open security questions (research-security §13, each also on its map ticket):
 | `review-notes.md` | Independent review of the research: purpose, v1 cut, gaps, map shape, open questions. Its cuts and merges are not applied |
 | `followers/` | Follower notes kept as received (`notes-1-no-access.md`, `notes-2-own-pass.md`, `notes-3-reassessment.md`) and `lead-review.md`, which checks each against the research. Not binding |
 | `review-notes-2.md` | Second independent pass, same questions; mostly overlaps `review-notes.md`, `decisions.md` wins where they differ |
-| `proposals/` | External proposals kept as received, each with a `fit.md`: sdlc-architect, pruner (open questions in `pruner/fit.md` §7, `pruner/challenge.md`) |
+| `proposals/` | External proposals kept as received, each with a `fit.md`: sdlc-architect, pruner (open questions in `pruner/fit.md` §7, `pruner/challenge.md`; governance vision in `pruner/governance.md`, fit in `pruner/governance-fit.md`, decided 2026-12-14) |
 | `briefs/validate-open.md` | Self-contained prompt for other agents to challenge the design |
 
 Open conflicts: seven near-duplicate claim pairs remain as "Open conflict: …" lines for their tickets to settle (CC-6/C-70, C-50/C-18, S-7/C-36, C-73/C-76/C-59, C-68/C-45, CC-7/C-43, G-1/C-1). Settled conflicts are in `decisions.md`; their tickets say "Decided".

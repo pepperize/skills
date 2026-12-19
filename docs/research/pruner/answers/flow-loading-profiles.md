@@ -10,7 +10,7 @@ Status: proposed answer, not decided.
    |---|---|---|---|---|---|
    | Plan | research, refine, plan, spike | `catalog.md`; `boundaries/<b>.md#owns` + local AD-n; `rules.md` rows the change crosses; refine only: `workflow-agreements.md#dor` | `topics/<t>.md` (brief); ADR the delta crosses; `quality.md` goal (NFR-heavy); `quality-gates.md` row for the Checks line | `testing.md`, `principles.md`, other boundaries' pages | – |
    | Implement | implement, fix | `plan.md`; `boundaries/<b>.md`; `structure.md#placement` row; P-n rows the plan names | topic brief section by anchor; `cross-cutting.md` row | `catalog.md`, ADR bodies (cite IDs), `testing.md` beyond `#<b>` | `dev`, `test` (filtered) |
-   | Test | implement (tests), check | `testing.md#<b>` (matrix row, lane) | known local failures; `quality-gates.md` row of a failing check | architecture pages, ADRs, `principles.md` | `test`, `fix` |
+   | Test | implement (tests), check, ci | `testing.md#<b>` (matrix row, lane) | known local failures (`development/setup.md`); `quality-gates.md` row of a failing check; failed CI job log (ci) | architecture pages, ADRs, `principles.md` | `test`, `fix` |
    | Review | review, self-review, review-only | `review.md`; AD-n / P-n / DV-n rows the diff cites via `applies_to`; touched `boundaries/<b>.md` | ADR in the structural delta; `testing.md#<b>` when the diff touches tests; `quality-gates.md` row of a failing check | `implement.md`, plan details beyond AC and delta, other boundaries' pages | `review` |
    | PR | deliver, commit | PR/git owner doc (pointer); plan's structural-delta line; ladder line `workflow-agreements.md#ladder` | label list (opt-in labels only) | everything else | – |
    | Verify | verify | `workflow-agreements.md#dod` rows for the change type; plan AC list | O-rows (deployed tier); `review.md` verdict | architecture pages, ADRs, `principles.md` | named tests from plan |
@@ -20,7 +20,7 @@ Status: proposed answer, not decided.
 3. **Cell rules.**
    - Cells name paths with anchors or IDs, never copies. `<b>` is the touched boundary, `<t>` the topic; one profile load = one boundary (fan-out splits by boundary).
    - A cell may name only a page at `depth: page` or a catalog line (`one-liner`); `pointer` topics appear as their owner doc; `off` topics never appear.
-   - "Run" holds the block's command-line **name** (`dev`, `test`, `fix`, `review`) or "contract queries". The command text has one owner: the AGENTS.md block / `quality-gates.md`. `quality-gates.md` is loaded only by its failing row, never whole.
+   - "Run" holds the block's command-line **name** (`dev`, `test`, `fix`, `review`) or "contract queries". The command text has one owner: `docs/development/index.md` (decisions.md round 2); the block names the tasks. `quality-gates.md` is loaded only by its failing row, never whole; `development/setup.md` only when a command fails for environment reasons.
    - Each row's Load sum ≤ the per-task budget (≤2k tokens, chars/4); Review ≤2k per boundary.
 4. **How flows quote them.**
    - Flow SKILL.md step: one line per phase, `Load: flows.md#<profile>` (same text in harness and unharnessed variants). No page lists in the flow.

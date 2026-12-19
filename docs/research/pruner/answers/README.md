@@ -2,6 +2,8 @@
 
 Experiment, 2026-12-11: one researcher agent per `map-draft.md` ticket (48), each working alone, blind to the others' answers. Every file is a proposed answer, not a decision; `decisions.md` stays binding. Every answer came back with confidence "medium".
 
+Round 2 (2026-12-17, `decisions.md`) edited these answers in place: command contract (commands → `docs/development/`), workflow pointers (`setup.md`, `branches.md`), adopting existing docs (vendor-file split, §5a), AGENTS.md block (relative links), flow pool, flow profiles, flow variants and cross-harness packaging (`ci` phase, branch, worktree, cleanup), plus matching lines in flow loading profiles, SKILL.md split and verify. The summaries below predate it.
+
 Next: read the answers against each other (blocked tickets assumed their blockers' answers), settle the "Needs the user" questions, then fold the accepted answers into `decisions.md` and the map.
 
 | Ticket | Answer | Needs user | Disagrees with decisions.md |

@@ -48,6 +48,7 @@ Duplicate rule: if a tool lists a flow twice and both run the same file, accept 
 | Tool plan artifacts (Antigravity, Grok, Claude plan mode) | views only; `plan.md` wins; a conflict is an Open question |
 | `last tool` in Status | one writing tool per worktree; a second tool only reads until the first is stopped |
 | Tool-managed worktrees | never for story phases (C-76); throwaway read-only probes only |
+| Cleanup after merge (decisions.md round 2) | `cleanup` row in `development/index.md`: clean, fully pushed worktrees of merged branches only, never forced; the ci phase runs it for its own A0 merge, otherwise the user or their orchestrator. Tool cleanups (Grok AW interval) don't replace it and may remove a worktree first; resume step 2 recreates it from the branch |
 | Grok AW | commit at each phase end; `harness.md` line on cleanup cap |
 
 **5. Resume order** (one block in every flow, ≤8 lines):

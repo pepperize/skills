@@ -51,7 +51,7 @@ Status: proposed answer, not decided.
 | `fine-tune.md` | trailer scan, drift kinds and signals, escalation/retirement, prune/collapse thresholds, verdict harvest, alignment re-tailor rule (Fine-tune git signals; Rule escalation; Page pruning; Review verdict; Keeping aligned) | fine-tune start | fine-tune mode | 150 |
 
 **assets/ (copied or filled).**
-- `templates/`: `agents-block.md`, `ARCHITECTURE.md`, `index.md`, `catalog.md`, `structure.md`, `rules.md`, `topic-page.md`, `topic-brief.md`, `boundary-page.md`, `quality-gates.md`, `testing.md`, `principles.md`, `review.md` (checks, recipe, verdict), `workflow-agreements.md`, `flows.md` (profiles), `GLOSSARY.md`, `terms.md`, `security.md`, `ops-contract.md`, `evidence-block.md`, `pir.md`, `adr.md`, `harness.md` (project, ≤30), `pruner.yml`, `fine-tune-pr.md`, `CONTRIBUTING.md` (opt-in). Each ≤ its page budget.
+- `templates/`: `agents-block.md`, `ARCHITECTURE.md`, `index.md`, `catalog.md`, `structure.md`, `rules.md`, `topic-page.md`, `topic-brief.md`, `boundary-page.md`, `quality-gates.md`, `development-index.md`, `development-setup.md`, `branches.md` (decisions.md round 2), `testing.md`, `principles.md`, `review.md` (checks, recipe, verdict), `workflow-agreements.md`, `flows.md` (profiles), `GLOSSARY.md`, `terms.md`, `security.md`, `ops-contract.md`, `evidence-block.md`, `pir.md`, `adr.md`, `harness.md` (project, ≤30), `pruner.yml`, `fine-tune-pr.md`, `CONTRIBUTING.md` (opt-in). Each ≤ its page budget.
 - `flows/<flow>/SKILL.md` + `agents/openai.yaml`, for every pool flow (`deliver`, `unticketed`, opt-ins incl. `post-mortem`, `incident`).
 - `agents/openai.yaml` for pruner itself, at the skill root (convention, not an asset).
 
@@ -79,7 +79,7 @@ The ticket has no "Open conflict:" line. Three implicit ones:
 - Evidence gate: `Why:` tags and the deletion test live in `topics.md` and `layout.md`. The admission question is in SKILL.md.
 - Workflow pointers: link is the preset. The opt-in `CONTRIBUTING.md` template is the only page.
 - Question-round mechanics: 10-round plan and protocol as in that answer, kept in SKILL.md.
-- Command contract: one `quality-gates.md` page ≤40 lines. Gates are mechanical only.
+- Command contract: `quality-gates.md` ≤40 lines for gate policy; commands in `docs/development/index.md` ≤40 (decisions.md round 2). Gates are mechanical only.
 - Testing and principles: two pages, `testing.md` and `principles.md`, ≤60 lines each.
 - Greenfield: a row property inside setup, not a mode.
 - Adopting existing docs: three skill-marked detectors plus a preset per doc kind.

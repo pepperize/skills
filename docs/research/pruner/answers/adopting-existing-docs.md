@@ -34,13 +34,30 @@ Status: proposed answer, not decided.
    | mkdocs / Docusaurus / VitePress site | doc home moves inside `docs_dir`; existing pages linked | separate `docs/architecture/` outside the site | Nav file (`mkdocs.yml` etc.) is foreign: pruner lists the nav lines to add and edits the file only after a yes |
    | ADR folder (`doc/adr` + `.adr-dir`, `docs/adr` + `.log4brains.yml`, `docs/decisions` MADR) | this folder is the ADR home | move to `docs/adr` | New ADRs follow its numbering, filename and template |
    | Wiki (GitHub `.wiki.git`, Confluence) | link by URL; not read | user pastes the facts that matter, which then go into a page as confirmed | Facts that live only in a wiki go on the fog list |
-   | Fat AGENTS.md / CLAUDE.md | add the `agents` block only; list its architecture lines as "duplicates page X" in the report | move these lines to pages (merge, line by line, asked) | The text outside the block is never touched |
+   | Fat vendor file: AGENTS.md, CLAUDE.md, GEMINI.md, `.github/copilot-instructions.md`, `.cursorrules`, `.windsurfrules` (decisions.md round 2) | split by topic, asked per group: each group moves to its docs home and leaves one relative link (map in 5a) | report only (add the block, list duplicates) | Applied only on a yes, on the setup branch; a declined group is stored in saved answers and not asked again |
    | Package `README.md` / `development.md` | link as the boundary page owner | co-locate boundary pages there (T0 option) | |
    | `GLOSSARY.md` / `CONTEXT.md` | link, format kept | – | research-glossary §174 |
    | C4 / Structurizr, spec-kit, `openspec/` | link | – | `index.md` links the existing diagram and draws no new one |
    | CODEOWNERS, PR template, CI configs | link as facts ("Checked by", owner column) | – | Read-only sources |
 
 5. **arc42 merge map**, used only when merge is picked: §1 goals → `index.md` + `quality.md` · §2 constraints → `quality.md` · §3 context → `index.md` · §4 strategy → `quality.md` · §5 building blocks → boundaries table + boundary pages · §6 runtime → flow/boundary pages · §7 deployment → `operations.md` (deployed tier) · §8 crosscutting → topic pages · §9 decisions → ADR folder, one file each · §10 quality requirements → `quality.md` · §11 risks/debt → `rules.md#dv` (DV-n) · §12 glossary → `GLOSSARY.md`. A section without a target stays in the stub and goes on the fog list.
+5a. **Vendor-file split map** (decisions.md round 2). Setup groups the lines outside the block by topic; each group is one question (`move to <page> · keep · Other`), ≤4 per call.
+
+   | Lines about | Move to | Left behind (relative to the vendor file) |
+   |---|---|---|
+   | build, lint, format, test, run commands | `docs/development/index.md` rows | `- Commands: [docs/development/index.md](docs/development/index.md)` |
+   | install, toolchain, env, first run | `docs/development/setup.md` | none: reached from `index.md` |
+   | branches, worktrees | `docs/development/branches.md` | none: flows cite it |
+   | testing style, tiers, where tests go | `docs/architecture/testing.md` | none: Test profile loads it (Gloaguen: testing out of L0) |
+   | layers, boundaries, dependency rules, placement | the matching topic or boundary page | a routing row in the block, if it ranks |
+   | commit and PR conventions | CONTRIBUTING (or `docs/CONTRIBUTING.md`) | none |
+   | traps, "never do X" with no page | stays, if it passes the admission gate | – |
+   | restated README or code facts | deleted from the group, after the yes | – |
+
+   - Links are relative to the file that holds them (`.claude/CLAUDE.md` → `../docs/…`), never `@path`: the agent opens a page only when its task needs it.
+   - A moved line keeps its words; only a duplicate of an existing page line is dropped. The move lands as one commit per vendor file on the setup branch.
+   - After the split, the vendor file holds the block, kept lines and links. Over 13 lines outside the block is a report line, never a forced cut.
+
 6. **Never touched unasked:**
    - text outside a `pruner:start` block;
    - existing ADRs: number, filename, status, body, order;
@@ -64,7 +81,7 @@ Status: proposed answer, not decided.
 - **mkdocs nav is listed, not edited**: pages in `docs_dir` but not in `nav` still build, with an info-level "not included in nav" message (https://www.mkdocs.org/user-guide/configuration/). New pages are therefore reachable without touching the config, and the edit stays a yes/no.
 - **Wikis are linked by URL only**: a GitHub wiki is its own clone (`<repo>.wiki.git`, https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages). It doesn't version with the code and isn't in the agent's checkout, so pruner can't freeze or verify it. Fog is the honest place for it (C-14).
 - **arc42 map**: the 12 sections (https://docs.arc42.org/home/) map onto the existing page set without a new page kind. research-web §8.1 already adopts arc42 section words.
-- **Fat CLAUDE.md**: Anthropic advises keeping the memory file short, with architecture outside it (README key finding 2, https://code.claude.com/docs/en/memory). Reporting the duplicates without moving them keeps the user in charge of the file (review-notes "adopting a fat CLAUDE.md").
+- **Fat CLAUDE.md**: Anthropic advises keeping the memory file short, with architecture outside it (README key finding 2, https://code.claude.com/docs/en/memory). Reporting alone left the always-loaded chain fat, so round 2 moves lines per group on a yes: the user stays in charge of each move (review-notes "adopting a fat CLAUDE.md"; decisions.md round 2).
 - **Stubs, not deletes**: research-gaps §3 says to keep redirects or stubs so links don't break. A stub is plain markdown; a redirect would need an mkdocs plugin, which is tooling (decisions.md).
 
 ## Open conflicts settled
@@ -94,7 +111,7 @@ Status: proposed answer, not decided.
 
 ## Falsifier
 
-- Adopt eval: fixture repos with an arc42 file, an mkdocs site, adr-tools under `doc/adr`, and a fat CLAUDE.md. Run setup and accept every preset. The answer fails if any byte of a foreign file changes outside a block, if any ADR is renamed or renumbered, if any fact ends up in two files, or if a new ADR uses the wrong numbering. Read by: integrity (drift items in the next fine-tune) and C-31's falsifier.
+- Adopt eval: fixture repos with an arc42 file, an mkdocs site, adr-tools under `doc/adr`, and a fat CLAUDE.md. Run setup and accept every preset. The answer fails if any byte of a foreign file changes outside a block other than an accepted split group, if a moved line's words change, if any ADR is renamed or renumbered, if any fact ends up in two files, or if a new ADR uses the wrong numbering. Read by: integrity (drift items in the next fine-tune) and C-31's falsifier.
 - Detection eval: seeded states (none, answers file only, block only, both plus a new foreign doc, deleted dotfile). The answer fails on any wrong mode, or on a fine-tune run against missing pages. Read by: collaboration (questions re-asked).
 - Link cost: on adopted fixtures, plan-phase agents spend more doc tokens or exploration steps reaching linked foreign docs than they would on pruner pages. Unbounded arc42 files are the likely case. Then the preset moves to "move" or to "merge for files over the page budget". Read by: cost of change (exploration steps, doc tokens per task).
 - Bulk-accept: users override the link preset on most rows. Read by: sections confirmed vs bulk-accepted.

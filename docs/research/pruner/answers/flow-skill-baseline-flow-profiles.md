@@ -9,7 +9,7 @@ Status: proposed answer, not decided.
 
 | Phase | Load | Run | Cite | Applies | Write / gate |
 |---|---|---|---|---|---|
-| worktree *(u: branch)* | block only | – | `docs/agents/git-and-prs.md` | branch, base | Status in `plan.md` |
+| worktree *(u: branch)* | block only | – | `docs/development/branches.md` | branch name, base, worktree path | Status in `plan.md` |
 | research | `flows.md#plan` | – | – | names B-x + closest example | ≤1.5k summary in `plan.md` |
 | refine | `flows.md#plan` | – | `workflow-agreements.md#definition-of-ready` | each R-row pass/fail with one-line evidence | fail → ticket comment + Status `blocked: DoR <R-n>`; `human:refine` only if labels opted in; stop |
 | plan *(u: in chat)* | `flows.md#plan` | – | `workflow-agreements.md#ladder` | rung from F-facts; delta stated | `plan.md` + ticket comment; ≥A2 wait for human ok; A3 stop |
@@ -18,6 +18,7 @@ Status: proposed answer, not decided.
 | review *(u: self)* | `flows.md#review` | `review` | `review.md` | 8 checks + recipe; CC-4 blocking rule; found delta recomputes the rung (may only rise) | `review.md` verdict block; ≤2 rounds |
 | verify | `flows.md#verify` | named tests from plan | `workflow-agreements.md#definition-of-done` | DoD rows for the change type + boundary `#done-here` rows; each → evidence; deployed tier: fills evidence-block SLIs, Watch, Rollback | `verify.md`; no evidence = fail → implement once |
 | deliver *(u: commit)* | `flows.md#pr` | – | `workflow-agreements.md#ladder` | rung action (table 4) | PR body: what/why, `Structural-delta:`, `Rung:`; trailer on commit |
+| ci *(u, when a PR exists)* | `flows.md#test` | `ci-watch`, `fix`, `review`, `cleanup` | `quality-gates.md#gates`, `docs/development/branches.md` | attended watch; red job → its gates row; fix push → fresh review; A0 merged → cleanup (decisions.md round 2) | CI result and `Flaky:` lines in Status; ≤3 fix tries per check, shared with check |
 | observe (opt-in flow `observe <PR>`) | `flows.md#operate` | contract queries | – | the row's boundary `#operations` section only | evidence block After + Outcome or `inconclusive: <reason>` |
 
 `#operations` and O-rows are reached only through the Operate/Verify rows, never cited by a flow directly (they are per boundary).
@@ -28,10 +29,11 @@ Status: proposed answer, not decided.
 |---|---|---|
 | `docs/architecture/flows.md` | `#plan #implement #test #review #pr #verify #operate` | `Load:` slot |
 | AGENTS.md block | `Run:` names `dev`, `test`, `review`, `fix` | `Run:` slot; commands have one owner |
+| `docs/development/index.md` | rows `ci-watch`, `cleanup` | `Run:` slot for the ci phase; not in the block, which stays ≤13 lines |
 | `docs/architecture/quality-gates.md` | `#lanes` (check), `#gates` (`Gating:` line) | lane order; gating set |
 | `docs/architecture/workflow-agreements.md` | `#definition-of-ready`, `#definition-of-done`, `#ladder` | gate decisions |
 | `docs/architecture/review.md` | whole page (≤40 lines) | review is a phase verb |
-| owner docs | `docs/agents/git-and-prs.md`, `docs/agents/issue-tracker.md`, `docs/agents/harness.md` | branch, tracker CLI, tool extras |
+| owner docs | `docs/development/branches.md`, `docs/agents/issue-tracker.md`, `docs/agents/harness.md` | branch, worktree, cleanup; tracker CLI; tool extras |
 
 Anchors are GitHub heading slugs of fixed headings (`## Definition of Ready` → `#definition-of-ready`). A heading a flow cites is frozen: renaming it is a structural delta.
 
@@ -43,7 +45,7 @@ Anchors are GitHub heading slugs of fixed headings (`## Definition of Ready` →
 | A1 | PR, request one human non-author | same |
 | A2 | PR, request boundary owner; plan ok already given | stop: "needs a ticket" |
 | A3 | stop after plan; hand to a human | stop: "needs a ticket" |
-Always: never approve or merge own PR; non-`none` delta → handoff ends "run pruner fine-tune after merge" (decided).
+Always: never approve or merge own PR; non-`none` delta → handoff ends "run pruner fine-tune after merge" (decided). Worktree not cleaned by the ci phase → handoff ends with the `cleanup` command (decisions.md round 2).
 
 **5. Briefs.** Harness: orchestrator resolves the row into the 4-line brief (`Read / Don't read / Run / Return`, Flow loading profiles §4), expanding the `Run:` name to the exact block task. Unharnessed: the session reads the row, then the pages in it.
 

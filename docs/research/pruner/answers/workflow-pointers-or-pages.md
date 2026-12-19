@@ -7,16 +7,17 @@ Linking is the preset for every process doc the flow skills don't cover. If the 
 
 | Process doc | Owner exists (detected) | No owner, preset | No owner, opt-in |
 |---|---|---|---|
-| Commits and branches (T30) | One routing row + catalog line; `deliver`/`unticketed` cite it at their commit and deliver phases | Line under "Not yet documented" in `index.md`; flows say "match the last 20 `git log` subjects and branch names" | "Commits and branches" section in the one page below |
+| Commits (T30) | One routing row + catalog line; `deliver`/`unticketed` cite it at their commit and deliver phases | Line under "Not yet documented" in `index.md`; flows say "match the last 20 `git log` subjects" | "Commits" section in the one page below |
+| Branches, worktrees, cleanup (decisions.md round 2) | `docs/development/branches.md` links the detected pattern (CONTRIBUTING or ≥60% of the last 50 branch names) | `docs/development/branches.md` (≤30): `<type>/<slug>-<KEY>`, sibling worktree path, cleanup rules | – (always written; it carries the flows' worktree and cleanup steps) |
 | PRs (T31b) | Same; a PR template counts as the owner | Same; flows follow `.github/pull_request_template.md` if present | "PRs" section in the one page |
 | Labels (T31) | Link the existing label doc or `labels.yml` | Nothing (labels are opt-in, decisions.md) | "Labels" section: state labels + `area:<boundary-ID>`, only when the label opt-in is taken |
 | Specs (T12, §3.10) | Existing SDD folder (`openspec/`, `specs/NNN-*`, `.kiro/specs/`) detected → bulk-confirm one `Spec:` line per boundary | Topic brief for big topics (≤40 lines, `depth: page`, in `docs/architecture/`) | Change brief, opt-in: lives in the PR body or ticket, never a repo file |
-| Dev setup (T34) | Link README quick start / CONTRIBUTING | Link README | none; never a page |
+| Dev setup (T34) | `docs/development/index.md` links the README quick start / CONTRIBUTING | `docs/development/setup.md` (≤40) from detected facts (decisions.md round 2) | – |
 | Research, review, post-mortem | n/a here: moved to "Flow pool and phase catalog" and "Incident and post-mortem flows" | | |
 
 The one page (opt-in only):
 - Path: an existing `CONTRIBUTING.md` wins (link it; if the user asks, add the missing section there). Otherwise create `docs/CONTRIBUTING.md`, not `docs/workflow/<flow>.md`. GitHub finds it in `docs/` and links it from every new issue and PR, so humans see it without any routing.
-- Budget ≤30 lines. Sections: Commits and branches, PRs, Labels (only if opted in). Every line passes the admission gate: something `git log` and the template don't already show.
+- Budget ≤30 lines. Sections: Commits, PRs, Labels (only if opted in). Branches live in `docs/development/branches.md`; this page links it. Every line passes the admission gate: something `git log` and the template don't already show.
 - Frontmatter: `summary`, `read_when: committing, opening a PR, labelling`, role line `For: developer, agent`.
 - Loaded only by the PR profile (research-noise §4) and by the flows' commit and deliver phases. Never in the AGENTS.md block, and no `@import`.
 - Preset content when the user accepts it: Conventional Commits for subjects if `git log` already mostly follows them (≥60% of the last 50), otherwise the detected pattern. Branch `<type>/<slug>[-<KEY>]`. PR title = commit subject; body lists what changed, why, the `Structural-delta:` line and the ticket link.

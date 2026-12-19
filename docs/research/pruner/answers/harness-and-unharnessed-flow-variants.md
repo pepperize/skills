@@ -9,7 +9,7 @@ Status: proposed answer, not decided.
 
 | Phase | Gate (both variants) | Writes before next phase | Harness variant | Unharnessed step |
 |---|---|---|---|---|
-| worktree | branch check prints story branch | Status block in `plan.md` | flow runs `git worktree add`; session moves in; never tool-managed isolation | same command; user reopens the tool there if it can't move |
+| worktree | branch check prints story branch | Status block in `plan.md` | flow runs `git worktree add` with the branch name and path from `development/branches.md`; session moves in; never tool-managed isolation | same command; user reopens the tool there if it can't move |
 | research | read-only; ≤1.5k summary | research notes in `plan.md` draft | fresh read-only subagent, brief = resolved Plan row | inline; read only the Plan row |
 | refine | DoR rows pass, else `human:refine`, stop | gap comment on ticket | main session, structured question tool | main session, numbered chat options, pick first, "or tell me" |
 | plan | rung ≥A2: human ok | `plan.md` (+ Decisions), ticket comment | main session; question tool | same, chat options |
@@ -18,6 +18,7 @@ Status: proposed answer, not decided.
 | review | ≤2 loops; blocking needs ID + file | `review.md` | fresh subagent, not shown `implement.md`; diff from base | inline after writing `implement.md`; re-read only ticket + plan + diff; first line `Mode: same-session` |
 | verify | every AC has evidence | `verify.md`, ticket comment | fresh read-only subagent | inline; `Mode: same-session` |
 | deliver | by rung; never self-approve | Status: delivered | `gh`/tracker CLI | push; if CLI missing print PR body and stop |
+| ci (decisions.md round 2) | ≤3 fix tries per check; fix push → fresh review; never edit tests | CI result, `Flaky:` lines in Status | orchestrator runs `ci-watch` (blocking, capped); writer fixes; fresh reviewer per fix push; A0 merged in the watch → `cleanup` | same watch command inline; no host CLI → park "PR open, CI pending"; review of a fix push logs `Mode: same-session` |
 
 **3. Unharnessed rules** (5 lines in SKILL.md, not harness.md): every phase inline; the hand-off file is written and saved before the next phase starts; review and verify start with "re-read ticket, plan.md and `git diff <base>` only" and log `Mode: same-session`; a same-session review never makes a change auto-merge eligible (counts as no independent review); background and parallel runs become foreground, one at a time.
 

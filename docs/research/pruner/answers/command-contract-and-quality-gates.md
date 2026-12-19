@@ -3,16 +3,19 @@ Status: proposed answer, not decided.
 
 ## Answer
 
-**1. Home: one page, `docs/architecture/quality-gates.md`, ≤40 lines.** No separate commands page. Sections in this order: `## Commands`, `## Gates`, `## Lanes`, then the report lines. Frontmatter: `summary`, `read_when: a check fails; before review; adding a check`, `applies_to: **`. If an owner doc already holds the commands (CONTRIBUTING, a testing guide with local toolchain quirks), `## Commands` links it with one line and restates nothing.
+**1. Two homes (decisions.md round 2).** Commands live in `docs/development/`, gate policy in `docs/architecture/quality-gates.md` (≤40 lines: `## Gates`, `## Lanes`, then the report lines; frontmatter `summary`, `read_when: a check fails; before review; adding a check`, `applies_to: **`). quality-gates.md restates no command: its first line links `../development/index.md`. If an owner doc already holds the commands (CONTRIBUTING, a testing guide with local toolchain quirks), `development/index.md` links it with one line and restates nothing.
 
-**2. `## Commands`** (≤8 lines, from gaps #1): setup, build, run, single test (exact filter syntax), plus known local failures. Each line is an exact command. No prose.
+**2. `docs/development/`** (from gaps #1):
+- `index.md` (≤40): table `Task · Command · When · Speed`, one row per daily command: build/compile, lint, format, test, single test (exact filter syntax), run, `ci-watch` (host CLI, e.g. `gh pr checks --watch`), `cleanup` (merged worktrees and branches, rules in `branches.md`). Each Command cell is exact. No prose beyond one `For:` line and links to `setup.md` and `branches.md`.
+- `setup.md` (≤40): one-time steps: toolchain pins, install, env var names, first build, known local failures. Never routed from the block or `flows.md`; `index.md` and a failing-command note reach it.
+- `<task>.md` (≤40): only when a task needs >3 lines of detail. Linked from its row.
 
 **3. `## Gates` table: rows are mechanical only.** The table header line says `All rows mechanical: exit code, same task locally and in CI.` Judgment checks live in `review.md` with their own label (Structural-fit review contract). The table records only what config doesn't already say; tool configs are linked from one `Configs:` line above the table.
 
 | Column | Holds | Source | Empty when |
 |---|---|---|---|
 | Check | runner task name = the check's ID | Makefile / justfile / package.json / … | never |
-| Local | exact command | runner file | `CI only` (allowed, see 6) |
+| Local | link to the task's row in `../development/index.md` (the command lives there once) | runner file | `CI only` (allowed, see 6) |
 | CI job | workflow job name | CI file | `local only` → Mismatch line |
 | Lane | edit · pre-commit · pre-push · PR · nightly (one vocabulary, also used by `testing.md`) | hooks, CI triggers | never |
 | Gate | `gating` (blocks merge) or `advisory` | host required checks (read only) | never |
@@ -32,7 +35,7 @@ Below the table, one line: `Gating: <task>, <task>…`. This line is what A0 eli
 - review = the PR-lane gating set, diff- or affected-scoped. The `/deliver` check phase runs this same command.
 - fix = only the failing task, never the full suite.
 - When the runner has no aggregate task, the line chains ≤3 existing commands with `&&`. A missing aggregate task can go to fog; the skill never adds one.
-- One block line, not four, so the ≤13-line block keeps room for routing rows.
+- One block line, not four, so the ≤13-line block keeps room for routing rows. It ends with a relative link to `docs/development/index.md`; setup and `cleanup` never appear in the block.
 
 **6. The runner task name is the "Checked by" ID.**
 - `Checked by: <Check cell verbatim>`, e.g. `Checked by: arch`.

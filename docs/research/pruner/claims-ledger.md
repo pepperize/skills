@@ -76,6 +76,7 @@ Verdict: **core preset** (always written) · **preset** (option 1, user may drop
 | C-45 | Post-mortem feedback: structural fix → ADR, new trap → boundary line | Google SRE; mattpocock `retro`; research-web §4.2 | Gap analysis: post-mortems are process docs, route don't write | practitioner | preset | Post-mortem actions since last run never reach an ADR or boundary page | Incident and post-mortem flows |
 | C-46 | Gardening on cadence and after model releases via `verified_against` staleness | Anthropic large-codebases blog; OpenAI doc-gardening | matklad: revisit rarely, not per change | vendor guidance | preset | Stale-flagged pages turn out unchanged in fact on most re-runs | Baseline freeze and drift contract |
 | C-47 | Stop/post-review hook auto-proposes baseline edits | research-frontier fine-tune | decisions.md: markdown only; HumanLayer: curated, not auto-generated | vendor guidance | reject | n/a (would install tooling) | — |
+| C-80 | Optional `Friction:` trailer line citing an ID or page; fine-tune acts at ≥2 per target | proposals/pruner/governance.md §4.4; CC-5; C-44 | Authors skip it, or it turns into a complaint log | untested | preset | Friction lines are rare across runs, or the proposals they drive are mostly declined | governance fit |
 
 ## Quality gates
 
@@ -110,6 +111,7 @@ Origin: From research-flows.md §7 (C-55–C-60), research-harness-grok-antigrav
 | C-76 | Flow-owned worktree, orchestrator moves in; no tool-managed isolation for story phases | Claude isolation docs; Codex worktree docs; Cursor subagent docs | Parallel safety | vendor guidance | core preset | A phase runs on the wrong branch or loses hand-off state | Cross-harness skill packaging and switching |
 | C-77 | Phase splitting is token-neutral or cheaper than one session on full tickets; fan-out is the multiplier | §1.1 estimate; Bai; Salim; Anthropic 15× | Prefix rewrites and rediscovery eat the savings | untested | preset | Eval shows b′ > 1.2× of (a) on the standard ticket | Evals with and without the baseline |
 | C-78 | Tracker mirror, not a tracker-bound orchestrator | research-flows §2.3; Codex ignored files | Cloud-first teams want (d) | practitioner | preset | Cloud or cross-machine resume fails from ticket + Status | Cross-harness skill packaging and switching |
+| C-79 | Plan writes `Touches` / `Must stay stable` / `Leave alone`; review compares the diff with them | proposals/pruner/governance.md §4.2; C-7 placement; C-37 structural delta | Three more plan lines nobody reads; scope drawn too tight blocks honest fixes | untested | core preset | Out-of-scope edits don't fall vs plans without the lines, or review overrides the lines on most PRs | governance fit |
 
 ## Operations
 
@@ -198,6 +200,22 @@ Origin: From research-sociotech.md §9.
 
 Admission gate and deletion test per SEC claim: research-security §10. SEC-2 is load-bearing and untested; eval E7 decides it.
 
+## Agent-friendly code shape (from proposals/pruner/governance.md §4.3)
+
+A lens on existing principles, not a new style. Verdict **hold**: not written as a principle line until an eval supports it; until then at most one rationale line on the T37 preset (decisions.md, governance fit). Read through the exploration-cost evals with fixture variants that differ only in that property.
+
+| ID | Claim | Source(s) | Strongest critic | Evidence | Verdict | Falsified if | Map ticket |
+|---|---|---|---|---|---|---|---|
+| C-81 | High cohesion cuts context discovery | governance.md §4.3; things that change together live together (research-testing-principles §3.1) | Optimising for agents can cost human maintainability or domain correctness; Gloaguen and Lulla tested context files, not code shape | untested | hold | Exploration steps to the target files don't fall on the more cohesive fixture variant | governance fit |
+| C-82 | Explicit contracts cut wrong assumptions | governance.md §4.3; typed ingress DTOs, AD-n contracts | Optimising for agents can cost human maintainability or domain correctness; Gloaguen and Lulla tested context files, not code shape | untested | hold | Wrong-assumption findings don't fall with explicit contracts | governance fit |
+| C-83 | Predictable placement speeds navigation and implementation | governance.md §4.3; C-7 placement table | Optimising for agents can cost human maintainability or domain correctness; Gloaguen and Lulla tested context files, not code shape | untested | hold | Steps to first relevant file don't fall beyond what C-7 already shows | governance fit |
+| C-84 | Local reasoning shrinks the relevant context | governance.md §4.3; deep modules, information hiding (Ousterhout, Parnas) | Optimising for agents can cost human maintainability or domain correctness; Gloaguen and Lulla tested context files, not code shape | untested | hold | Doc and code tokens read per task don't fall | governance fit |
+| C-85 | Behaviour-focused tests make autonomous verification reliable | governance.md §4.3; classicist school, T24b | Optimising for agents can cost human maintainability or domain correctness; Gloaguen and Lulla tested context files, not code shape | untested | hold | Agent fixes pass tests but fail hidden tests as often as with mockist tests | governance fit |
+| C-86 | Consistent naming improves discoverability | governance.md §4.3; glossary pages, research-glossary | Optimising for agents can cost human maintainability or domain correctness; Gloaguen and Lulla tested context files, not code shape | untested | hold | Search misses per task don't fall with the glossary-aligned variant | governance fit |
+| C-87 | Justified abstractions cut needless indirection | governance.md §4.3; T37 preset AHA + YAGNI + deep modules | Optimising for agents can cost human maintainability or domain correctness; Gloaguen and Lulla tested context files, not code shape | untested | hold | Steps through pass-through layers don't differ | governance fit |
+| C-88 | Explicit side effects make changes safer | governance.md §4.3; error handling and immutability presets | Optimising for agents can cost human maintainability or domain correctness; Gloaguen and Lulla tested context files, not code shape | untested | hold | Regressions from hidden side effects don't fall | governance fit |
+| C-89 | Clear responsibilities make delegation and review more reliable | governance.md §4.3; Owns / Does NOT own, SRP as one actor | Optimising for agents can cost human maintainability or domain correctness; Gloaguen and Lulla tested context files, not code shape | untested | hold | Reviewer agreement doesn't rise beyond C-35 | governance fit |
+
 ## Admission gate
 
 Every line the skill writes, in setup and in fine-tune, passes all four tests. A line that fails one is cut or moved to the fog list.
@@ -245,6 +263,8 @@ Claims that need a with/without eval (see "Evals with and without the baseline",
 | C-6, C-35 Owns lines and checklist | same diffs, N parallel reviewers, with vs without | reviewer agreement across parallel reviewers; false-positive rate |
 | C-36 fan-out | one reviewer vs one per check | accepted findings per token; reviewer agreement |
 | C-37 structural delta | stated vs reviewer-found delta | agreement rate |
+| C-79 change impact lines | plan with vs without the three lines | out-of-scope edits; review overrides of the lines |
+| C-81–C-89 agent lens | fixture variant with vs without the property | exploration steps; tokens read; task success; reviewer agreement |
 
 ## ID history
 

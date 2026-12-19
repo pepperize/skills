@@ -20,11 +20,11 @@ Status: proposed answer, not decided.
    ```md
    <!-- pruner:start agents -->
    This project uses <Clean Architecture | Hexagonal Architecture | layered architecture> [with Domain-Driven Design (DDD)] as a <modular monolith | …>.
-   Run: dev `<task>` · test `<task>` · review `<task>` · fix: rerun the failing check by its name (`docs/architecture/quality-gates.md`).
-   Never edit: `<glob>`, `<glob>`. Stop and ask before: <≤2 items> (`docs/architecture/structure.md#do-not-edit`).
-   Find pages in `docs/architecture/catalog.md`; a flow phase loads only its row in `docs/architecture/flows.md`. Don't scan `docs/`.
-   - Reviewing a diff → `docs/architecture/review.md`
-   - Touching <trigger> → `docs/architecture/boundaries/<b>.md#<anchor>`
+   Run: dev `<task>` · test `<task>` · review `<task>` · fix: rerun the failing check by its name ([commands](docs/development/index.md)).
+   Never edit: `<glob>`, `<glob>`. Stop and ask before: <≤2 items> ([list](docs/architecture/structure.md#do-not-edit)).
+   Find pages in [catalog](docs/architecture/catalog.md); a flow phase loads only its row in [flows](docs/architecture/flows.md). Don't scan `docs/`.
+   - Reviewing a diff → [review](docs/architecture/review.md)
+   - Touching <trigger> → [<b>](docs/architecture/boundaries/<b>.md#<anchor>)
    - … (≤7 more rows; this row and the review row share the 8)
    Ticket work: `deliver` skill with the key; ad-hoc work: `unticketed`.
    <!-- pruner:end agents -->
@@ -41,9 +41,9 @@ Status: proposed answer, not decided.
    | Flow skills | Tool-neutral skill names, no `/` or `$` syntax. Left out when no flow skill is deployed | Cross-harness skill packaging |
 
 4. **Routing row rules.**
-   - Form: `- Touching <trigger> → \`<path>#<anchor>\``. Trigger first, one trigger per row. The trigger is a domain word or path prefix the task or diff will contain.
+   - Form: `- Touching <trigger> → [<label>](<path>#<anchor>)`. Trigger first, one trigger per row. The trigger is a domain word or path prefix the task or diff will contain.
    - Target: an L2 page at `depth: page`, with a stable anchor (boundary ID or section name). Never an ADR, code, the catalog, a `one-liner` topic, or a page outside the doc home unless it's an adopted owner doc.
-   - Paths go in backticks, never as `@path`. A bare `@path` makes Claude import the file into every turn, and backticks keep it literal.
+   - Paths are relative markdown links from the file holding the block (decisions.md round 2), never `@path`. A bare `@path` makes Claude import the file into every turn; a link is clickable for humans and opened by the agent only when the task needs it. Link labels stay one word to keep the byte cap.
    - No rows for what `flows.md` already routes by phase: testing, PR, verify, operate. Testing stays out of L0 (Gloaguen).
    - Selection: candidates are boundary pages plus topic pages with an `applies_to` glob. Rank by the number of commits in the last 180 days touching that glob (`git log --since=180.days --name-only`). Take the top ones that fit. All others are reached through the catalog. Rows are confirmed in one bulk screen (round 10).
 5. **Deep links vs plain pointer (mode).**

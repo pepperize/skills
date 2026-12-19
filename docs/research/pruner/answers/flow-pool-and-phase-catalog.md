@@ -17,8 +17,8 @@ Status: proposed answer, not decided.
 
 | Flow | Status | Phases | Input | Hand-off | Human gates | Default rung | Offered at setup when |
 |---|---|---|---|---|---|---|---|
-| `deliver` | preset | worktree → research → refine → plan → implement → check → review → verify → deliver | ticket key | `plan.md`, `implement.md`, `review.md`, `verify.md`; plan + verify as ticket comments | DoR fails; plan ok at ≥A2; any cap hit; A3 after plan | computed, usually A1 | a tracker is detected (else off, Q7) |
-| `unticketed` | preset | scope → branch → plan (chat) → implement → check → review (self or fresh) → commit | goal in chat | none; `plan.md` only if it spans sessions or tools | "needs a ticket" (delta beyond placement row, protected boundary, baseline file, new package); any cap hit | A1; A0 docs-only/lockfile | always |
+| `deliver` | preset | worktree → research → refine → plan → implement → check → review → verify → deliver → ci | ticket key | `plan.md`, `implement.md`, `review.md`, `verify.md`; plan + verify as ticket comments | DoR fails; plan ok at ≥A2; any cap hit; A3 after plan | computed, usually A1 | a tracker is detected (else off, Q7) |
+| `unticketed` | preset | scope → branch → plan (chat) → implement → check → review (self or fresh) → commit → ci (when a PR was opened) | goal in chat | none; `plan.md` only if it spans sessions or tools | "needs a ticket" (delta beyond placement row, protected boundary, baseline file, new package); any cap hit | A1; A0 docs-only/lockfile | always |
 | `spike` | opt-in | question → sources → findings → options + pick | question or ticket | findings file under `docs/research/<topic>/` or ticket comment | output is a decision for a human | n/a; A0 if committed docs-only | always offered, unchecked |
 | `refine` | opt-in | research → refine → plan draft → comment (per ticket, no worktree) | ticket key(s) | ticket comment only | a human applies `ready-for-agent` | n/a | tracker detected |
 | `review-only` | opt-in | pin base → `review` line → vertical-flow recipe → verdict | PR or branch + base | `review.md` or PR comment | none; verdict only, never approves | n/a | always offered, unchecked |
@@ -32,7 +32,7 @@ Status: proposed answer, not decided.
 
 | Phase | Does | Profile | Writes | Runs in | Stop when | Cap → over cap |
 |---|---|---|---|---|---|---|
-| worktree / branch | branch from base (release branch for `hotfix`); Status block | block only | Status in `plan.md` | orchestrator | worktree exists, Status written | – |
+| worktree / branch | branch from base (release branch for `hotfix`), named per `development/branches.md` (detected pattern, else `<type>/<slug>-<KEY>`; `unticketed` `<type>/<slug>`); flow-made worktree at the branches.md path; Status block | block only | Status in `plan.md` | orchestrator | worktree exists, Status written | – |
 | research (AFK) | ticket, links, touched boundary B-x, closest example; read-only | Plan | ≤1.5k-token summary into `plan.md` draft | fresh read-only subagent / session | boundary + example named | 1 pass → open questions go to refine |
 | refine (HITL) | DoR rows; split proposal; AC → named check | Plan + `#dor` | ticket comment, `human:refine` if failed | orchestrator | DoR met | 1 question round → `human:refine`, stop |
 | plan (HITL) | Goal, Scope (files), Approach, AC → test, Checks, Structural delta, Rung | Plan | `plan.md` + ticket comment | orchestrator | all fields filled, ≤1 page | >1 page → propose split; ≥A2 → wait for plan ok |
@@ -41,6 +41,7 @@ Status: proposed answer, not decided.
 | review | `review` line on diff from base, vertical-flow recipe, fit verdict | Review | `review.md` (Blocking / Advisory, file:line, ID) | fresh subagent each round / session, logged "same-session review" | no blocking finding (blocking = cites ID, DoD row, gate or repro) | ≤2 review → implement rounds → escalate |
 | verify | each AC → evidence; DoD rows for the change type; diff stat inside Scope | Verify | `verify.md` + ticket comment | fresh read-only subagent / session | every AC and DoD row has evidence | back to implement once → escalate |
 | deliver / commit | push, PR or merge by rung; `Structural-delta:` trailer; never self-approve | PR | PR, ticket state | orchestrator | rung action done | – |
+| ci (decisions.md round 2) | attended: one blocking `ci-watch` (≤2× PR-lane budget); red check → failed job log → its gates row → rerun task locally → fix → push → fresh review of the new commits; green + A0 merged within the watch → `cleanup` own worktree and branch. Unattended: skipped; a re-run on a branch with a red PR check starts here | Test + Review | fix commits, `Flaky: <job>` / CI result in Status | orchestrator watches; writer fixes; fresh reviewer | all checks green, or merged and cleaned | ≤3 fix tries per check (shared with check), ≤2 review rounds (shared) → escalate; watch cap → park "PR open, CI pending"; never edit tests, loosen or suppress |
 
 **4. Re-plan rule (fix-of-fix).** A fix-of-fix is a commit that changes lines a previous fix commit in the same run changed. After the **2nd** fix-of-fix: stop patching, back to plan once (Approach rewritten, reason in Status). A second re-plan in one run → escalate. Escalate always = reason in Status, ticket comment, one question with options and a pick, stop (Repo A).
 
