@@ -5,7 +5,7 @@ Status: proposed answer, not decided.
 
 **1. Home: one page, `docs/architecture/workflow-agreements.md`, ≤80 lines** (shared with the ladder; DoR+DoD ≤45 of them). Sections: `## Definition of Ready`, `## Acceptance criteria`, `## Definition of Done`, `## Sizing and WIP`, then the ladder sections. Frontmatter `read_when: refine, plan, verify`. Per-boundary rows live on the boundary page under `## Done here`. Neither the testing page nor the AGENTS.md block holds DoD rows. The block holds at most one routing row: "verify → workflow-agreements.md#definition-of-done".
 
-**2. DoR: a gate into `ready-for-agent` only. Elsewhere it is a guideline.** Six lines. A ticket that fails one goes to `human:refine` (or `ready-for-human`). It is never blocked from human work.
+**2. DoR: a gate into `agent:ready` only. Elsewhere it is a guideline.** Six lines. A ticket that fails one goes to `human:refine` (or `human:implement`). It is never blocked from human work.
 
 | ID | Line | Fails → |
 |---|---|---|
@@ -14,7 +14,7 @@ Status: proposed answer, not decided.
 | R3 | Change type from the DoD type list | unknown → `human:refine` |
 | R4 | Each acceptance criterion names its test or check (bugfix: the repro) | `human:refine` |
 | R5 | One boundary, one change type, one reviewable PR. Else split, structural slice first | split proposed, human confirms |
-| R6 | No open blocker or `needs-info` | wait |
+| R6 | No open blocker or `human:answer` | wait |
 
 `Applied by: a human, or triage after human confirmation; never the agent that wrote the brief.` Dropped from the research-agile §7 template: R6 "protected boundaries listed" (derived from R1 and the boundary table, so inferable) and R8 "out of scope" (no evidence it prevents a mistake). Only on when the repo has ticketed work (tracker detected or `/deliver` deployed).
 
@@ -71,7 +71,7 @@ Deployed-tier rows (one D-n each, `Applies to: B-x with tier deployed`): evidenc
 
 ## Why
 
-- DoR as a gate only into `ready-for-agent`: the Scrum Guide has no DoR, only items "deemed ready for selection" (https://scrumguides.org/scrum-guide.html). Cohn and Scrum.org call a DoR gate a stage-gate (research-agile §1.1). An AFK agent can't negotiate mid-task, so the gate is right for that one door only (research-agile §1.1, §8 risk 7).
+- DoR as a gate only into `agent:ready`: the Scrum Guide has no DoR, only items "deemed ready for selection" (https://scrumguides.org/scrum-guide.html). Cohn and Scrum.org call a DoR gate a stage-gate (research-agile §1.1). An AFK agent can't negotiate mid-task, so the gate is right for that one door only (research-agile §1.1, §8 risk 7).
 - "Route, rows may only add": the Scrum Guide says an org DoD is followed "as a minimum", and teams sharing a product share one DoD (same URL). So the baseline extends; it never replaces.
 - Evidence and Checked by per row: admission test 4 and C-4. D1 as a pointer: admission test 1 (a row that only restates CI is inferable), research-agile §1.2.
 - Rows per change type: agent PR acceptance differs by type (Pinna et al., https://arxiv.org/abs/2602.08915). Revisions cluster in bug fixes and project standards (Watanabe et al., https://arxiv.org/abs/2509.14745). The 45% revision rate is the cost this lowers during review (research-cost §6).
@@ -107,7 +107,7 @@ The ticket names no "Open conflict:" line. These conflicts sit in the research i
 
 1. Add D-n and R-n to the frozen ID list? Pick: yes. Without them, review findings can't cite a DoD row, and CC-4 blocking needs an ID.
 2. Agent WIP preset: 2 open agent PRs per reviewer? Pick: 2, asked, untested.
-3. DoR on by default for every ticketed repo, or only when the user opts into `ready-for-agent`? Pick: on when ticketed work is detected.
+3. DoR on by default for every ticketed repo, or only when the user opts into `agent:ready`? Pick: on when ticketed work is detected.
 4. `revert` as a core type for every repo? Pick: yes. Reverts happen everywhere, and the row is one line.
 
 ## Falsifier

@@ -160,7 +160,7 @@ Ten groups plus G0, the skill's own governance, which no flow phase loads.
 
 | ID | Topic | Purpose | Tier | Types | Page | Phases | Ticket |
 |---|---|---|---|---|---|---|---|
-| G7.1 | DoR R1–R8 | Gate into `ready-for-agent` only | preset | all ticketed | `workflow-agreements.md#definition-of-ready` | refine, plan | Definition of Done and Ready per boundary |
+| G7.1 | DoR R1–R8 | Gate into `agent:ready` only | preset | all ticketed | `workflow-agreements.md#definition-of-ready` | refine, plan | Definition of Done and Ready per boundary |
 | G7.2 | Acceptance criteria → named check | AC as test names, G/W/T only with a precondition | preset | all ticketed | same page | refine, plan, verify | Definition of Done and Ready per boundary |
 | G7.3 | DoD D1–D5 + change-type rows | Evidence + Checked by per row (C-2) | core | all | `workflow-agreements.md#definition-of-done` | verify; m: plan | Definition of Done and Ready per boundary |
 | G7.4 | Per-boundary DoD rows | Only where a trap exists | cond | boundaries with traps | boundary page | verify | Definition of Done and Ready per boundary |

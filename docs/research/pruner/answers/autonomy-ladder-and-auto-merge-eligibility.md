@@ -56,14 +56,15 @@ Per-boundary overrides: one row only where a boundary differs (`B-payments: all 
 
 **7. Recording the rung without labels (default; labels are opt-in):** one PR line `Rung: A1 (F3 B-payments, F7)` next to `Structural-delta:`; the hand-off file repeats it.
 
-**8. Labels, only when opted in.** Rule: anyone lowers autonomy; only a non-author raises it. Owner team stewards agent code; the requester is author of record and never approves (S-3).
+**8. Labels, only when opted in.** Rule: anyone lowers autonomy; only a non-author raises it. The `agent:`/`human:` prefix names who acts next, one owner label per open item (decisions.md, owner prefix). Owner team stewards agent code; the requester is author of record and never approves (S-3).
 
 | Label | Axis | May apply | Never |
 |---|---|---|---|
-| `needs-triage`, `needs-info`, `human:refine`, `ready-for-human` | intake | anyone, incl. the working agent | – |
-| `ready-for-agent` | intake | human, or triage after human confirmation | the agent that wrote the brief |
+| `human:triage`, `human:answer`, `human:refine`, `human:implement`, `human:block` | intake | anyone, incl. the working agent | – |
+| `agent:ready` | intake | human, or triage after human confirmation | the agent that wrote the brief |
+| `agent:<step>` | intake | the working agent | – |
 | `human:review` | merge | anyone, incl. author and CI | removed only by a human |
-| `automerge:eligible` | merge | CI eligibility check reading base, or human non-author | authoring agent; dropped on every diff-changing push |
+| `agent:merge` | merge | CI eligibility check reading base, or human non-author | authoring agent; dropped on every diff-changing push |
 | `area:<boundary>` | routing | anyone; set derived from the boundaries table | labels not in the table (drift row) |
 
 **9. Checked by.** One column on each rung row and the protected list: the host mechanism and where it lives (`ruleset main`, `.github/CODEOWNERS`, `.claude/approvals.yml`, `APPROVAL_POLICY.md`, `renovate.json`, merge queue) or `unchecked`. Fine-tune reads them read-only and writes mismatches as `integrity` drift rows (host auto-merges an A1 class; protected path lacks a code owner; baseline files unprotected). pruner never writes or edits them.
