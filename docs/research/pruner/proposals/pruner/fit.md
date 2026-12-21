@@ -64,4 +64,4 @@ Same as sdlc-architect fit §3, still unanswered there: `scripts/` (now Python: 
 1. ~~Modes~~ Decided: no tend mode; pruner + deliver + unticketed; modes stay setup / fine-tune.
 2. ~~Tend~~ Decided: lives in `deliver` and `unticketed`.
 3. ~~Tiers~~ Decided: metaphor only, none of the proposal wording; A0–A3 stays the one scale, the tiers are dropped (decisions.md).
-4. Still open from sdlc-architect: scripts (none / skill-side helper only), state file format, baseline changes via PR, delta → ADR.
+4. ~~From sdlc-architect~~ Decided: no scripts in v1 (round 3); state file `.pruner.yml` (round 1); baseline changes only via a human-merged PR, and a rule change needs an ADR (baseline freeze contract).

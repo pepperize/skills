@@ -31,5 +31,6 @@ Challenges `part-1.md`, `fit.md` and `../sdlc-architect/` against decisions.md a
 - Natural grain is the setup preset: as-is + direction, gaps as dated DV-n; greenfield records direction only.
 
 ## Still open
-1. Skill split exception and how deployed `deliver` / `unticketed` copies are versioned (point 2).
-2. Scripts and the state file (points 4, 6).
+None. Resolved later:
+1. ~~Skill split exception and versioning of deployed copies~~: three skills, pruner deploys `deliver` and `unticketed`; a new template version is a drift row (keeping-baseline-and-flow-skills-aligned, round 1).
+2. ~~Scripts and the state file~~: `.pruner.yml` (round 1); no scripts in v1 (round 3).

@@ -60,10 +60,10 @@ Each research file, ticket and brief answers four questions. A finding that answ
 | Baseline | `research-topics`, `research-testing-principles`, `research-frameworks`, `research-quality-gates`, `research-security`, `research-glossary`, `research-sociotech`, `research-ops`, `research-noise`, `topic-groups` | Over-built: 41 topics before one prototype (review-notes §3) |
 | `/deliver` | `research-flows`, `research-orchestration`, `research-harness-grok-antigravity`, `research-agile`, `research-sdlc`, `research-inner` (Repo A) | Cross-harness resume unverified (orchestration §8) |
 | `/unticketed` | `research-flows` §1, §5.2; `research-orchestration` §5 | When ad-hoc work must become a ticket: one rule, no evidence. Ticket: When unticketed work needs a ticket |
-| Feedback loop | `research-frontier` (review), `claims-ledger` §Review loop, `research-quality-gates` (review recipe), `research-noise` (pruning), `research-cost` | Re-tailoring `/deliver` and `/unticketed` when the baseline changes: no research yet. Ticket: Keeping baseline and flow skills aligned. Baseline self-edit guard: none (review-notes §4) |
+| Feedback loop | `research-frontier` (review), `claims-ledger` §Review loop, `research-quality-gates` (review recipe), `research-noise` (pruning), `research-cost` | Answered: Keeping baseline and flow skills aligned (anchor contract, same-PR re-tailor). Baseline self-edit guard: the freeze contract (human-merged PR, base-branch reads) |
 | Objective | `research-cost`, `research-web`, `research-github`, `research-gaps` | No measure of the baseline itself: no fixture repos, run counts or rework metric (research-cost §1.5, review-notes §4). Ticket: Measures for the objective |
 
-Next research, as map tickets (`map-draft.md`): Keeping baseline and flow skills aligned · Measures for the objective (on the frontier) · When unticketed work needs a ticket.
+All three follow-up tickets have answers in `answers/`; round 3 (`answers/round-3/round-3.md`) closed what they left open.
 
 ### Shape
 
@@ -180,12 +180,9 @@ Eval ideas: greenfield with no code; existing repo with no style stated; contrad
 
 Tracked in [`map-draft.md`](map-draft.md), the source of truth: one ticket per open decision, with wiring and frontier.
 
-Open security questions (research-security §13, each also on its map ticket):
+Open security questions (research-security §13): none. T19a is core when an edge or datastore is detected; a grep is `mechanical` only if it's already a runner task CI calls; unknown fields are tolerant with a DTO at the border; exposed holes go to a restricted ticket, the rest become dated DV-n (round 1 and the ticket answers).
 
-1. T19a secure-coding defaults core whenever an edge or datastore is detected, or conditional with a stronger preset? (Core and conditional topics per project type)
-2. May a project grep count as a `mechanical` "Checked by" when no analyzer exists, or is that installing tooling? (Command contract and quality gates)
-3. Unknown-field rejection strict by default, or tolerant where public contracts exist? (Secure-coding defaults preset)
-4. Critical holes found at setup: dated DV-n, or always a `security-fix` ticket? (Secure-coding defaults preset)
+Open user decisions: none after round 3 ([`answers/round-3/round-3.md`](answers/round-3/round-3.md)).
 
 ## Research round 2
 
